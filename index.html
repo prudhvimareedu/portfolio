@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -156,6 +157,7 @@ ul {
 
 .background {
     position: fixed;
+
     inset: 0;
 
     z-index: -20;
@@ -180,8 +182,6 @@ ul {
     animation: gridMove 24s linear infinite;
 }
 
-
-/* Main flowing blobs */
 
 .orb {
     position: absolute;
@@ -250,8 +250,6 @@ ul {
 }
 
 
-/* Fluid curved light */
-
 .fluid-light {
     position: absolute;
 
@@ -286,9 +284,6 @@ ul {
         fluidMove 12s ease-in-out infinite alternate;
 }
 
-
-/* Secondary fluid */
-
 .fluid-light.two {
 
     top: 68%;
@@ -302,8 +297,6 @@ ul {
     animation-duration: 17s;
 }
 
-
-/* Thin glowing curves */
 
 .light-line {
 
@@ -361,8 +354,6 @@ ul {
         lineMove 20s linear infinite;
 }
 
-
-/* Cursor glow */
 
 .cursor-glow {
 
@@ -1665,6 +1656,12 @@ section {
 
     overflow:
         hidden;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
 }
 
 .project-card:hover {
@@ -1797,23 +1794,74 @@ section {
         11px;
 }
 
+.project-links {
+
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    gap:
+        10px;
+
+    margin-top:
+        auto;
+}
+
 .project-link {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    padding:
+        9px 13px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        11px;
 
     color:
         var(--primary2);
 
+    background:
+        rgba(255,255,255,.025);
+
     font-size:
-        14px;
+        13px;
 
     font-weight:
         750;
+
+    transition:
+        .3s ease;
 }
 
 .project-link:hover {
 
     color:
-        var(--primary);
+        white;
 
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary2)
+        );
+
+    border-color:
+        transparent;
+
+    transform:
+        translateY(-3px);
 }
 
 
@@ -2881,6 +2929,18 @@ footer {
         width:
             650px;
     }
+
+    .project-links {
+
+        flex-direction:
+            column;
+    }
+
+    .project-link {
+
+        width:
+            100%;
+    }
 }
 
 
@@ -2931,11 +2991,10 @@ footer {
 }
 
 </style>
+
 </head>
 
-
 <body>
-
 
 <!-- =====================================================
      ANIMATED BACKGROUND
@@ -2943,21 +3002,22 @@ footer {
 
 <div class="background">
 
-    <div class="orb orb-one"></div>
-    <div class="orb orb-two"></div>
-    <div class="orb orb-three"></div>
+```
+<div class="orb orb-one"></div>
+<div class="orb orb-two"></div>
+<div class="orb orb-three"></div>
 
-    <div class="fluid-light"></div>
-    <div class="fluid-light two"></div>
+<div class="fluid-light"></div>
+<div class="fluid-light two"></div>
 
-    <div class="light-line line-one"></div>
-    <div class="light-line line-two"></div>
-    <div class="light-line line-three"></div>
+<div class="light-line line-one"></div>
+<div class="light-line line-two"></div>
+<div class="light-line line-three"></div>
+```
 
 </div>
 
 <div class="cursor-glow" id="cursorGlow"></div>
-
 
 <!-- =====================================================
      NAVBAR
@@ -2967,131 +3027,93 @@ footer {
 
 <div class="container navbar">
 
-    <a href="#home" class="logo">
-        Prudhvi<span>.</span>
-    </a>
+```
+<a href="#home" class="logo">
+    Prudhvi<span>.</span>
+</a>
 
+<div class="nav-right">
 
-    <div class="nav-right">
+    <nav class="nav-links">
 
-        <nav class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#contact" class="nav-link">Contact</a>
 
-            <a href="#home" class="nav-link active">
-                Home
-            </a>
+    </nav>
 
-            <a href="#about" class="nav-link">
-                About
-            </a>
+    <button
+        class="theme-toggle"
+        id="themeBtn"
+        aria-label="Toggle theme"
+        title="Toggle theme"
+    >
 
-            <a href="#skills" class="nav-link">
-                Skills
-            </a>
+        <span class="theme-track">
 
-            <a href="#projects" class="nav-link">
-                Projects
-            </a>
+            <span class="theme-icon">
 
-            <a href="#experience" class="nav-link">
-                Experience
-            </a>
-
-            <a href="#education" class="nav-link">
-                Education
-            </a>
-
-            <a href="#certifications" class="nav-link">
-                Certifications
-            </a>
-
-            <a href="#achievements" class="nav-link">
-                Achievements
-            </a>
-
-            <a href="#contact" class="nav-link">
-                Contact
-            </a>
-
-        </nav>
-
-
-        <!-- THEME -->
-
-        <button
-            class="theme-toggle"
-            id="themeBtn"
-            aria-label="Toggle theme"
-            title="Toggle theme"
-        >
-
-            <span class="theme-track">
-
-                <span class="theme-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="4"
-                        ></circle>
-
-                        <path d="M12 2v2"></path>
-                        <path d="M12 20v2"></path>
-                        <path d="M4.93 4.93l1.42 1.42"></path>
-                        <path d="M17.65 17.65l1.42 1.42"></path>
-                        <path d="M2 12h2"></path>
-                        <path d="M20 12h2"></path>
-                        <path d="M4.93 19.07l1.42-1.42"></path>
-                        <path d="M17.65 6.35l1.42-1.42"></path>
-                    </svg>
-
-                </span>
-
-
-                <span class="theme-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-
-                        <path
-                            d="M21 12.8A8.5 8.5 0 1 1 11.2 3
-                            6.6 6.6 0 0 0 21 12.8Z"
-                        ></path>
-
-                    </svg>
-
-                </span>
-
-                <span class="theme-thumb"></span>
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="M4.93 4.93l1.42 1.42"></path>
+                    <path d="M17.65 17.65l1.42 1.42"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="M4.93 19.07l1.42-1.42"></path>
+                    <path d="M17.65 6.35l1.42-1.42"></path>
+                </svg>
 
             </span>
 
-        </button>
+            <span class="theme-icon">
 
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                        d="M21 12.8A8.5 8.5 0 1 1 11.2 3
+                        6.6 6.6 0 0 0 21 12.8Z"
+                    ></path>
+                </svg>
 
-        <button
-            class="menu-btn"
-            id="menuBtn"
-            aria-label="Open menu"
-        >
-            ☰
-        </button>
+            </span>
 
-    </div>
+            <span class="theme-thumb"></span>
+
+        </span>
+
+    </button>
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open menu"
+    >
+        ☰
+    </button>
+
+</div>
+```
 
 </div>
 
 </header>
-
 
 <!-- =====================================================
      HOME
@@ -3103,105 +3125,96 @@ footer {
 
 <div class="hero reveal">
 
-    <div class="availability">
-        Available for opportunities
-    </div>
+```
+<div class="availability">
+    Available for opportunities
+</div>
 
+<h1>
+    Prudhvi Raju Mareedu
+</h1>
 
-    <h1>
-        Prudhvi Raju Mareedu
-    </h1>
+<h2>
+    Software Developer | AI/ML Enthusiast | Full Stack Developer
+</h2>
 
+<p>
+    I am a 2026 B.Tech graduate in Information Technology,
+    passionate about building practical software systems,
+    full-stack applications, and intelligent solutions using
+    Artificial Intelligence and Machine Learning.
+</p>
 
-    <h2>
-        Software Developer | AI/ML Enthusiast | Full Stack Developer
-    </h2>
+<div class="hero-buttons">
 
+    <a
+        href="#projects"
+        class="btn btn-primary"
+    >
+        Explore Projects →
+    </a>
 
-    <p>
-        I am a 2026 B.Tech graduate in Information Technology,
-        passionate about building practical software systems,
-        full-stack applications, and intelligent solutions using
-        Artificial Intelligence and Machine Learning.
-    </p>
+    <a
+        href="https://github.com/prudhvimareedu"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+    >
+        GitHub ↗
+    </a>
 
+    <a
+        href="https://www.linkedin.com/in/prudhvi-mareedu-a79173314/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+    >
+        LinkedIn ↗
+    </a>
 
-    <div class="hero-buttons">
+    <a
+        href="https://leetcode.com/u/M_Prudhvi_/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+    >
+        LeetCode ↗
+    </a>
 
-        <a
-            href="#projects"
-            class="btn btn-primary"
-        >
-            Explore Projects →
-        </a>
+    <a
+        href="https://www.codechef.com/users/prudhvi1266"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+    >
+        CodeChef ↗
+    </a>
 
+    <a
+        href="https://smartinterviews.in/profile/22501a1266"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline"
+    >
+        Smart Interviews ↗
+    </a>
 
-        <a
-            href="https://github.com/prudhvimareedu"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-        >
-            GitHub ↗
-        </a>
+</div>
 
+<div class="scroll-indicator">
 
-        <a
-            href="https://www.linkedin.com/in/prudhvi-mareedu-a79173314/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-        >
-            LinkedIn ↗
-        </a>
+    <span></span>
 
+    Scroll to explore
 
-        <a
-            href="https://leetcode.com/u/M_Prudhvi_/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-        >
-            LeetCode ↗
-        </a>
-
-
-        <a
-            href="https://www.codechef.com/users/prudhvi1266"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-        >
-            CodeChef ↗
-        </a>
-
-
-        <a
-            href="https://smartinterviews.in/profile/22501a1266"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline"
-        >
-            Smart Interviews ↗
-        </a>
-
-    </div>
-
-
-    <div class="scroll-indicator">
-
-        <span></span>
-
-        Scroll to explore
-
-    </div>
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      ABOUT
@@ -3213,153 +3226,127 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        About
-    </span>
+```
+<span>About</span>
 
-    <h2>
-        About Me
-    </h2>
+<h2>About Me</h2>
+
+<p>Get to know me better</p>
+```
+
+</div>
+
+<div class="about-layout">
+
+```
+<div class="about-card reveal">
+
+    <h3>
+        Get to know me better
+    </h3>
 
     <p>
-        Get to know me better
+        I am a B.Tech graduate in Information Technology with
+        a strong interest in software development, artificial
+        intelligence, machine learning and cloud technologies.
     </p>
+
+    <p>
+        I enjoy developing practical applications using modern
+        technologies and continuously improving my programming,
+        problem-solving and development skills.
+    </p>
+
+    <p>
+        My goal is to contribute to innovative software
+        solutions while growing as a professional developer.
+    </p>
+
+    <div class="about-details">
+
+        <div class="detail-item">
+
+            <span class="detail-label">
+                Name
+            </span>
+
+            <span class="detail-value">
+                Mareedu Prudhvi Raju
+            </span>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span class="detail-label">
+                Email
+            </span>
+
+            <span class="detail-value">
+                prudhvimareedu89@gmail.com
+            </span>
+
+        </div>
+
+        <div class="detail-item">
+
+            <span class="detail-label">
+                Location
+            </span>
+
+            <span class="detail-value">
+                Vijayawada, Andhra Pradesh, India
+            </span>
+
+        </div>
+
+    </div>
 
 </div>
 
 
-<div class="about-layout">
+<div class="stats reveal">
 
-    <div class="about-card reveal">
+    <div class="stat">
 
-        <h3>
-            Get to know me better
-        </h3>
+        <strong>8.52</strong>
 
-        <p>
-            I am a B.Tech graduate in Information Technology with
-            a strong interest in software development, artificial
-            intelligence, machine learning and cloud technologies.
-        </p>
-
-        <p>
-            I enjoy developing practical applications using modern
-            technologies and continuously improving my programming,
-            problem-solving and development skills.
-        </p>
-
-        <p>
-            My goal is to contribute to innovative software
-            solutions while growing as a professional developer.
-        </p>
-
-
-        <div class="about-details">
-
-            <div class="detail-item">
-
-                <span class="detail-label">
-                    Name
-                </span>
-
-                <span class="detail-value">
-                    Mareedu Prudhvi Raju
-                </span>
-
-            </div>
-
-
-            <div class="detail-item">
-
-                <span class="detail-label">
-                    Email
-                </span>
-
-                <span class="detail-value">
-                    prudhvimareedu89@gmail.com
-                </span>
-
-            </div>
-
-
-            <div class="detail-item">
-
-                <span class="detail-label">
-                    Location
-                </span>
-
-                <span class="detail-value">
-                    Vijayawada, Andhra Pradesh, India
-                </span>
-
-            </div>
-
-        </div>
+        <span>CGPA</span>
 
     </div>
 
+    <div class="stat">
 
-    <div class="stats reveal">
+        <strong>2026</strong>
 
-        <div class="stat">
-
-            <strong>
-                8.52
-            </strong>
-
-            <span>
-                CGPA
-            </span>
-
-        </div>
-
-
-        <div class="stat">
-
-            <strong>
-                2026
-            </strong>
-
-            <span>
-                Graduate
-            </span>
-
-        </div>
-
-
-        <div class="stat">
-
-            <strong>
-                MERN
-            </strong>
-
-            <span>
-                Internship
-            </span>
-
-        </div>
-
-
-        <div class="stat">
-
-            <strong>
-                AI/ML
-            </strong>
-
-            <span>
-                Interest
-            </span>
-
-        </div>
+        <span>Graduate</span>
 
     </div>
+
+    <div class="stat">
+
+        <strong>MERN</strong>
+
+        <span>Internship</span>
+
+    </div>
+
+    <div class="stat">
+
+        <strong>AI/ML</strong>
+
+        <span>Interest</span>
+
+    </div>
+
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      SKILLS
@@ -3371,69 +3358,67 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        Expertise
-    </span>
+```
+<span>Expertise</span>
 
-    <h2>
-        Technical Skills
-    </h2>
+<h2>Technical Skills</h2>
 
-    <p>
-        Technologies and concepts I use to build software solutions.
-    </p>
+<p>
+    Technologies and concepts I use to build software solutions.
+</p>
+```
 
 </div>
 
-
 <div class="skills-grid">
 
-    <div class="skill-card reveal">
-        <h3>Programming</h3>
-        <p>C, C++, Python</p>
-    </div>
+```
+<div class="skill-card reveal">
+    <h3>Programming</h3>
+    <p>C, C++, Python</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>Web Development</h3>
-        <p>HTML, CSS, JavaScript</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>Web Development</h3>
+    <p>HTML, CSS, JavaScript</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>MERN Stack</h3>
-        <p>MongoDB, Express.js, React.js, Node.js</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>MERN Stack</h3>
+    <p>MongoDB, Express.js, React.js, Node.js</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>Database</h3>
-        <p>SQL, MySQL</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>Database</h3>
+    <p>SQL, MySQL</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>AI / ML</h3>
-        <p>Machine Learning, Deep Reinforcement Learning</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>AI / ML</h3>
+    <p>Machine Learning, Deep Reinforcement Learning</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>Core CS</h3>
-        <p>OOP, DBMS, Operating Systems, Networks</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>Core CS</h3>
+    <p>OOP, DBMS, Operating Systems, Networks</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>Tools</h3>
-        <p>VS Code, Google Colab, MS Office</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>Tools</h3>
+    <p>VS Code, Google Colab, MS Office</p>
+</div>
 
-    <div class="skill-card reveal">
-        <h3>Soft Skills</h3>
-        <p>Problem Solving, Communication, Coding</p>
-    </div>
+<div class="skill-card reveal">
+    <h3>Soft Skills</h3>
+    <p>Problem Solving, Communication, Coding</p>
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      PROJECTS
@@ -3445,52 +3430,55 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        My Work
-    </span>
+```
+<span>My Work</span>
 
-    <h2>
-        Projects
-    </h2>
+<h2>Projects</h2>
 
-    <p>
-        Some of the projects I have developed during my academic
-        and learning journey.
-    </p>
+<p>
+    Selected software, AI/ML and cloud projects I have developed.
+</p>
+```
 
 </div>
 
-
 <div class="projects-grid">
 
-    <div class="project-card reveal">
+```
+<!-- =================================================
+     PROJECT 01 — SLA AUTOSCALER
+================================================== -->
 
-        <div class="project-number">
-            PROJECT 01
-        </div>
+<div class="project-card reveal">
 
-        <h3>
-            SLA-Aware Cost-Optimized Cloud Auto-Scaling Using
-            Deep Reinforcement Learning
-        </h3>
+    <div class="project-number">
+        PROJECT 01
+    </div>
 
-        <p>
-            Developed an intelligent cloud auto-scaling system
-            using Deep Reinforcement Learning to automatically
-            scale resources based on CPU, memory, latency and
-            workload metrics while considering SLA constraints
-            and infrastructure cost.
-        </p>
+    <h3>
+        SLA-Aware Cost-Optimized Cloud Auto-Scaling Using
+        Deep Reinforcement Learning
+    </h3>
 
-        <div class="tags">
+    <p>
+        Developed an intelligent cloud auto-scaling system
+        using Deep Reinforcement Learning to automatically
+        scale resources based on CPU, memory, latency and
+        workload metrics while considering SLA constraints
+        and infrastructure cost.
+    </p>
 
-            <span class="tag">Python</span>
-            <span class="tag">Deep RL</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">React.js</span>
-            <span class="tag">Cloud</span>
+    <div class="tags">
 
-        </div>
+        <span class="tag">Python</span>
+        <span class="tag">Deep RL</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">React.js</span>
+        <span class="tag">Cloud</span>
+
+    </div>
+
+    <div class="project-links">
 
         <a
             href="https://github.com/prudhvimareedu/SLA-Aware-Cost-Optimized-Cloud-Auto-Scaling"
@@ -3501,36 +3489,58 @@ footer {
             View on GitHub ↗
         </a>
 
+        <a
+            href="https://sla-aware-cost-optimized-cloud-auto.onrender.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+        >
+            Live Demo ↗
+        </a>
+
     </div>
 
+</div>
 
-    <div class="project-card reveal">
 
-        <div class="project-number">
-            PROJECT 02
-        </div>
+<!-- =================================================
+     PROJECT 02 — SIGN LANGUAGE RSA
+================================================== -->
 
-        <h3>
-            E-Commerce — Shop Wave
-        </h3>
+<div class="project-card reveal">
 
-        <p>
-            Developed a responsive e-commerce website for fashion
-            products with a clean user interface and interactive
-            web experience.
-        </p>
+    <div class="project-number">
+        PROJECT 02
+    </div>
 
-        <div class="tags">
+    <h3>
+        Automated Sign Language Recognition Using
+        Reptile Search Algorithm
+    </h3>
 
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Web Development</span>
+    <p>
+        Developed an AI-based sign language recognition
+        system that uses computer vision and hand landmark
+        features to recognize sign language gestures.
+        The project integrates the Reptile Search Algorithm
+        for intelligent model optimization and automated
+        recognition.
+    </p>
 
-        </div>
+    <div class="tags">
+
+        <span class="tag">Python</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">MediaPipe</span>
+        <span class="tag">RSA</span>
+
+    </div>
+
+    <div class="project-links">
 
         <a
-            href="https://github.com/prudhvimareedu"
+            href="https://github.com/prudhvimareedu/sign-language-rsa"
             target="_blank"
             rel="noopener noreferrer"
             class="project-link"
@@ -3538,14 +3548,25 @@ footer {
             View on GitHub ↗
         </a>
 
+        <a
+            href="https://sign-language-rsa-1.onrender.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="project-link"
+        >
+            Live Demo ↗
+        </a>
+
     </div>
+
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      EXPERIENCE
@@ -3557,52 +3578,50 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        Career
-    </span>
+```
+<span>Career</span>
 
-    <h2>
-        Experience
-    </h2>
+<h2>Experience</h2>
 
-    <p>
-        My practical development experience.
-    </p>
+<p>
+    My practical development experience.
+</p>
+```
 
 </div>
 
-
 <div class="timeline">
 
-    <div class="timeline-item reveal">
+```
+<div class="timeline-item reveal">
 
-        <div class="timeline-date">
-            Jan 2026 – Apr 2026
-        </div>
-
-        <h3>
-            MERN Stack Intern
-        </h3>
-
-        <h4>
-            Andhra Pradesh State Council of Higher Education (APSCHE)
-        </h4>
-
-        <p>
-            Worked with the MERN stack and gained practical
-            experience in developing responsive web applications,
-            REST APIs and database-driven applications using
-            MongoDB, React, Express and Node.js.
-        </p>
-
+    <div class="timeline-date">
+        Jan 2026 – Apr 2026
     </div>
+
+    <h3>
+        MERN Stack Intern
+    </h3>
+
+    <h4>
+        Andhra Pradesh State Council of Higher Education (APSCHE)
+    </h4>
+
+    <p>
+        Worked with the MERN stack and gained practical
+        experience in developing responsive web applications,
+        REST APIs and database-driven applications using
+        MongoDB, React, Express and Node.js.
+    </p>
+
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      EDUCATION
@@ -3614,104 +3633,102 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        Academic Journey
-    </span>
+```
+<span>Academic Journey</span>
 
-    <h2>
-        Education
-    </h2>
+<h2>Education</h2>
 
-    <p>
-        My educational background and academic achievements.
-    </p>
+<p>
+    My educational background and academic achievements.
+</p>
+```
+
+</div>
+
+<div class="education-grid">
+
+```
+<div class="education-card reveal">
+
+    <div class="education-year">
+        2022–2026
+    </div>
+
+    <div>
+
+        <h3>
+            B.Tech — Information Technology
+        </h3>
+
+        <p>
+            Prasad V. Potluri Siddhartha Institute of Technology,
+            Vijayawada
+        </p>
+
+    </div>
+
+    <div class="education-score">
+        8.52 CGPA
+    </div>
 
 </div>
 
 
-<div class="education-grid">
+<div class="education-card reveal">
 
-    <div class="education-card reveal">
+    <div class="education-year">
+        2020–2022
+    </div>
 
-        <div class="education-year">
-            2022–2026
-        </div>
+    <div>
 
-        <div>
+        <h3>
+            Intermediate — MPC
+        </h3>
 
-            <h3>
-                B.Tech — Information Technology
-            </h3>
-
-            <p>
-                Prasad V. Potluri Siddhartha Institute of Technology,
-                Vijayawada
-            </p>
-
-        </div>
-
-        <div class="education-score">
-            8.52 CGPA
-        </div>
+        <p>
+            Sri Chaitanya Jr. College, Benz Circle, Vijayawada
+        </p>
 
     </div>
 
+    <div class="education-score">
+        78.4%
+    </div>
 
-    <div class="education-card reveal">
+</div>
 
-        <div class="education-year">
-            2020–2022
-        </div>
 
-        <div>
+<div class="education-card reveal">
 
-            <h3>
-                Intermediate — MPC
-            </h3>
+    <div class="education-year">
+        2019–2020
+    </div>
 
-            <p>
-                Sri Chaitanya Jr. College, Benz Circle, Vijayawada
-            </p>
+    <div>
 
-        </div>
+        <h3>
+            Secondary Education — SSC
+        </h3>
 
-        <div class="education-score">
-            78.4%
-        </div>
+        <p>
+            Sri Chaitanya Techno School, Poranki, Vijayawada
+        </p>
 
     </div>
 
-
-    <div class="education-card reveal">
-
-        <div class="education-year">
-            2019–2020
-        </div>
-
-        <div>
-
-            <h3>
-                Secondary Education — SSC
-            </h3>
-
-            <p>
-                Sri Chaitanya Techno School, Poranki, Vijayawada
-            </p>
-
-        </div>
-
-        <div class="education-score">
-            97%
-        </div>
-
+    <div class="education-score">
+        97%
     </div>
+
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      CERTIFICATIONS
@@ -3723,253 +3740,237 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        Learning
-    </span>
+```
+<span>Learning</span>
 
-    <h2>
-        Certifications
-    </h2>
+<h2>Certifications</h2>
 
-    <p>
-        Courses and certifications completed to strengthen my
-        technical knowledge.
-    </p>
+<p>
+    Courses and certifications completed to strengthen my
+    technical knowledge.
+</p>
+```
+
+</div>
+
+<div class="cert-grid">
+
+```
+<div
+    class="cert-card reveal"
+    data-certificate="IMAGES/Cybersecurity.jpg"
+>
+
+    <div class="cert-image-wrapper">
+
+        <img
+            src="IMAGES/Cybersecurity.jpg"
+            alt="Introduction to Cybersecurity certificate"
+            class="cert-image"
+            loading="lazy"
+        >
+
+    </div>
+
+    <div class="cert-info">
+
+        <h3>
+            Introduction to Cybersecurity
+        </h3>
+
+        <p>
+            Cisco
+        </p>
+
+        <span class="cert-view">
+            View Certificate →
+        </span>
+
+    </div>
 
 </div>
 
 
-<div class="cert-grid">
+<div
+    class="cert-card reveal"
+    data-certificate="IMAGES/programmingusingc%2B%2B.png"
+>
 
+    <div class="cert-image-wrapper">
 
-    <!-- CERTIFICATE 1 -->
-
-    <div
-        class="cert-card reveal"
-        data-certificate="IMAGES/Cybersecurity.jpg"
-    >
-
-        <div class="cert-image-wrapper">
-
-            <img
-                src="IMAGES/Cybersecurity.jpg"
-                alt="Introduction to Cybersecurity certificate"
-                class="cert-image"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="cert-info">
-
-            <h3>
-                Introduction to Cybersecurity
-            </h3>
-
-            <p>
-                Cisco
-            </p>
-
-            <span class="cert-view">
-                View Certificate →
-            </span>
-
-        </div>
+        <img
+            src="IMAGES/programmingusingc%2B%2B.png"
+            alt="Programming using C++ certificate"
+            class="cert-image"
+            loading="lazy"
+        >
 
     </div>
 
+    <div class="cert-info">
 
-    <!-- CERTIFICATE 2 -->
+        <h3>
+            Programming using C++
+        </h3>
 
-    <div
-        class="cert-card reveal"
-        data-certificate="IMAGES/programmingusingc%2B%2B.png"
-    >
+        <p>
+            Infosys Springboard
+        </p>
 
-        <div class="cert-image-wrapper">
-
-            <img
-                src="IMAGES/programmingusingc%2B%2B.png"
-                alt="Programming using C++ certificate"
-                class="cert-image"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="cert-info">
-
-            <h3>
-                Programming using C++
-            </h3>
-
-            <p>
-                Infosys Springboard
-            </p>
-
-            <span class="cert-view">
-                View Certificate →
-            </span>
-
-        </div>
+        <span class="cert-view">
+            View Certificate →
+        </span>
 
     </div>
 
+</div>
 
-    <!-- CERTIFICATE 3 -->
 
-    <div
-        class="cert-card reveal"
-        data-certificate="IMAGES/javaprogrammingfundamentals.png"
-    >
+<div
+    class="cert-card reveal"
+    data-certificate="IMAGES/javaprogrammingfundamentals.png"
+>
 
-        <div class="cert-image-wrapper">
+    <div class="cert-image-wrapper">
 
-            <img
-                src="IMAGES/javaprogrammingfundamentals.png"
-                alt="Java Programming Fundamentals certificate"
-                class="cert-image"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="cert-info">
-
-            <h3>
-                Java Programming Fundamentals
-            </h3>
-
-            <p>
-                Infosys Springboard
-            </p>
-
-            <span class="cert-view">
-                View Certificate →
-            </span>
-
-        </div>
+        <img
+            src="IMAGES/javaprogrammingfundamentals.png"
+            alt="Java Programming Fundamentals certificate"
+            class="cert-image"
+            loading="lazy"
+        >
 
     </div>
 
+    <div class="cert-info">
 
-    <!-- CERTIFICATE 4 -->
+        <h3>
+            Java Programming Fundamentals
+        </h3>
 
-    <div
-        class="cert-card reveal"
-        data-certificate="IMAGES/introductiontopython.png"
-    >
+        <p>
+            Infosys Springboard
+        </p>
 
-        <div class="cert-image-wrapper">
-
-            <img
-                src="IMAGES/introductiontopython.png"
-                alt="Introduction to Python certificate"
-                class="cert-image"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="cert-info">
-
-            <h3>
-                Introduction to Python
-            </h3>
-
-            <p>
-                Infosys Springboard
-            </p>
-
-            <span class="cert-view">
-                View Certificate →
-            </span>
-
-        </div>
+        <span class="cert-view">
+            View Certificate →
+        </span>
 
     </div>
 
+</div>
 
-    <!-- CERTIFICATE 5 -->
 
-    <div
-        class="cert-card reveal"
-        data-certificate="IMAGES/basicsofpython.png"
-    >
+<div
+    class="cert-card reveal"
+    data-certificate="IMAGES/introductiontopython.png"
+>
 
-        <div class="cert-image-wrapper">
+    <div class="cert-image-wrapper">
 
-            <img
-                src="IMAGES/basicsofpython.png"
-                alt="Basics of Python certificate"
-                class="cert-image"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="cert-info">
-
-            <h3>
-                Basics of Python
-            </h3>
-
-            <p>
-                Infosys Springboard
-            </p>
-
-            <span class="cert-view">
-                View Certificate →
-            </span>
-
-        </div>
+        <img
+            src="IMAGES/introductiontopython.png"
+            alt="Introduction to Python certificate"
+            class="cert-image"
+            loading="lazy"
+        >
 
     </div>
 
+    <div class="cert-info">
 
-    <!-- CERTIFICATE 6 -->
+        <h3>
+            Introduction to Python
+        </h3>
 
-    <div
-        class="cert-card reveal"
-        data-certificate="IMAGES/Smart%20Interviews.png"
-    >
+        <p>
+            Infosys Springboard
+        </p>
 
-        <div class="cert-image-wrapper">
-
-            <img
-                src="IMAGES/Smart%20Interviews.png"
-                alt="Smart Coder certificate"
-                class="cert-image"
-                loading="lazy"
-            >
-
-        </div>
-
-        <div class="cert-info">
-
-            <h3>
-                Smart Coder
-            </h3>
-
-            <p>
-                Smart Interviews
-            </p>
-
-            <span class="cert-view">
-                View Certificate →
-            </span>
-
-        </div>
+        <span class="cert-view">
+            View Certificate →
+        </span>
 
     </div>
 
+</div>
+
+
+<div
+    class="cert-card reveal"
+    data-certificate="IMAGES/basicsofpython.png"
+>
+
+    <div class="cert-image-wrapper">
+
+        <img
+            src="IMAGES/basicsofpython.png"
+            alt="Basics of Python certificate"
+            class="cert-image"
+            loading="lazy"
+        >
+
+    </div>
+
+    <div class="cert-info">
+
+        <h3>
+            Basics of Python
+        </h3>
+
+        <p>
+            Infosys Springboard
+        </p>
+
+        <span class="cert-view">
+            View Certificate →
+        </span>
+
+    </div>
+
+</div>
+
+
+<div
+    class="cert-card reveal"
+    data-certificate="IMAGES/Smart%20Interviews.png"
+>
+
+    <div class="cert-image-wrapper">
+
+        <img
+            src="IMAGES/Smart%20Interviews.png"
+            alt="Smart Coder certificate"
+            class="cert-image"
+            loading="lazy"
+        >
+
+    </div>
+
+    <div class="cert-info">
+
+        <h3>
+            Smart Coder
+        </h3>
+
+        <p>
+            Smart Interviews
+        </p>
+
+        <span class="cert-view">
+            View Certificate →
+        </span>
+
+    </div>
+
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      ACHIEVEMENTS
@@ -3981,58 +3982,56 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        Highlights
-    </span>
+```
+<span>Highlights</span>
 
-    <h2>
-        Achievements
-    </h2>
+<h2>Achievements</h2>
+
+<p>
+    Activities and accomplishments beyond academics.
+</p>
+```
+
+</div>
+
+<div class="achievement-grid">
+
+```
+<div class="achievement-card reveal">
+
+    <h3>
+        Java Full Stack Track
+    </h3>
 
     <p>
-        Activities and accomplishments beyond academics.
+        Participated in an 8-hour PVPSIT–Think Scholars
+        hackathon and worked on developing software solutions
+        under time constraints.
     </p>
 
 </div>
 
 
-<div class="achievement-grid">
+<div class="achievement-card reveal">
 
-    <div class="achievement-card reveal">
+    <h3>
+        NSS Environmental Awareness Camp
+    </h3>
 
-        <h3>
-            Java Full Stack Track
-        </h3>
+    <p>
+        Participated in an environmental awareness camp
+        promoting awareness about plastic pollution and
+        environmental conservation.
+    </p>
 
-        <p>
-            Participated in an 8-hour PVPSIT–Think Scholars
-            hackathon and worked on developing software solutions
-            under time constraints.
-        </p>
-
-    </div>
-
-
-    <div class="achievement-card reveal">
-
-        <h3>
-            NSS Environmental Awareness Camp
-        </h3>
-
-        <p>
-            Participated in an environmental awareness camp
-            promoting awareness about plastic pollution and
-            environmental conservation.
-        </p>
-
-    </div>
+</div>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      CONTACT
@@ -4044,68 +4043,63 @@ footer {
 
 <div class="section-heading reveal">
 
-    <span>
-        Contact
-    </span>
+```
+<span>Contact</span>
 
-    <h2>
-        Let's Connect
-    </h2>
+<h2>Let's Connect</h2>
 
-    <p>
-        Feel free to get in touch with me. I am always open to
-        discussing new projects, creative ideas or opportunities
-        to be part of your vision.
-    </p>
+<p>
+    Feel free to get in touch with me. I am always open to
+    discussing new projects, creative ideas or opportunities
+    to be part of your vision.
+</p>
+```
 
 </div>
 
-
 <div class="contact-box reveal">
 
-    <h3>
-        Contact Information
-    </h3>
+```
+<h3>
+    Contact Information
+</h3>
 
+<div class="email-card">
 
-    <div class="email-card">
+    <div class="email-icon">
+        @
+    </div>
 
-        <div class="email-icon">
-            @
-        </div>
+    <div class="email-info">
 
-        <div class="email-info">
+        <small>
+            Email
+        </small>
 
-            <small>
-                Email
-            </small>
-
-            <span>
-                prudhvimareedu89@gmail.com
-            </span>
-
-        </div>
+        <span>
+            prudhvimareedu89@gmail.com
+        </span>
 
     </div>
 
+</div>
 
-    <br>
-    <br>
+<br>
+<br>
 
-
-    <a
-        href="mailto:prudhvimareedu89@gmail.com"
-        class="btn btn-primary"
-    >
-        Send Message →
-    </a>
+<a
+    href="mailto:prudhvimareedu89@gmail.com"
+    class="btn btn-primary"
+>
+    Send Message →
+</a>
+```
 
 </div>
 
 </div>
 
 </section>
-
 
 <!-- =====================================================
      FOOTER
@@ -4115,40 +4109,40 @@ footer {
 
 <div class="container footer-content">
 
-    <p>
-        © <span id="year"></span> Mareedu Prudhvi Raju.
-        All rights reserved.
-    </p>
+```
+<p>
+    © <span id="year"></span> Mareedu Prudhvi Raju.
+    All rights reserved.
+</p>
 
+<div class="footer-links">
 
-    <div class="footer-links">
+    <a
+        href="https://github.com/prudhvimareedu"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        GitHub
+    </a>
 
-        <a
-            href="https://github.com/prudhvimareedu"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            GitHub
-        </a>
+    <a
+        href="https://www.linkedin.com/in/prudhvi-mareedu-a79173314/"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        LinkedIn
+    </a>
 
-        <a
-            href="https://www.linkedin.com/in/prudhvi-mareedu-a79173314/"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            LinkedIn
-        </a>
+    <a href="mailto:prudhvimareedu89@gmail.com">
+        Email
+    </a>
 
-        <a href="mailto:prudhvimareedu89@gmail.com">
-            Email
-        </a>
-
-    </div>
+</div>
+```
 
 </div>
 
 </footer>
-
 
 <!-- =====================================================
      CERTIFICATE LIGHTBOX
@@ -4159,26 +4153,27 @@ footer {
     id="certificateLightbox"
 >
 
-    <div class="lightbox-content">
+```
+<div class="lightbox-content">
 
-        <button
-            class="lightbox-close"
-            id="lightboxClose"
-            aria-label="Close certificate"
-        >
-            ×
-        </button>
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="Close certificate"
+    >
+        ×
+    </button>
 
-        <img
-            id="lightboxImage"
-            src=""
-            alt="Certificate preview"
-        >
-
-    </div>
+    <img
+        id="lightboxImage"
+        src=""
+        alt="Certificate preview"
+    >
 
 </div>
+```
 
+</div>
 
 <!-- =====================================================
      JAVASCRIPT
@@ -4202,7 +4197,6 @@ if (savedTheme === "light") {
     document.body.classList.add("light");
 
 }
-
 
 themeBtn.addEventListener("click", () => {
 
@@ -4228,7 +4222,6 @@ const menuBtn =
 const navLinks =
     document.querySelector(".nav-links");
 
-
 menuBtn.addEventListener("click", () => {
 
     navLinks.classList.toggle("active");
@@ -4239,7 +4232,6 @@ menuBtn.addEventListener("click", () => {
             : "☰";
 
 });
-
 
 document.querySelectorAll(".nav-link")
 .forEach(link => {
@@ -4270,7 +4262,6 @@ const navItems =
         ".nav-link"
     );
 
-
 const sectionObserver =
     new IntersectionObserver(
         entries => {
@@ -4283,13 +4274,11 @@ const sectionObserver =
                         entry.target
                         .getAttribute("id");
 
-
                     navItems.forEach(link => {
 
                         link.classList.remove(
                             "active"
                         );
-
 
                         if (
                             link.getAttribute("href")
@@ -4315,7 +4304,6 @@ const sectionObserver =
         }
     );
 
-
 sections.forEach(section => {
 
     sectionObserver.observe(
@@ -4333,7 +4321,6 @@ const revealElements =
     document.querySelectorAll(
         ".reveal"
     );
-
 
 const revealObserver =
     new IntersectionObserver(
@@ -4364,7 +4351,6 @@ const revealObserver =
         }
     );
 
-
 revealElements.forEach(element => {
 
     revealObserver.observe(
@@ -4393,7 +4379,6 @@ const lightboxClose =
         "lightboxClose"
     );
 
-
 document.querySelectorAll(
     ".cert-card"
 ).forEach(card => {
@@ -4420,7 +4405,6 @@ document.querySelectorAll(
 
 });
 
-
 function closeLightbox() {
 
     lightbox.classList.remove(
@@ -4432,12 +4416,10 @@ function closeLightbox() {
 
 }
 
-
 lightboxClose.addEventListener(
     "click",
     closeLightbox
 );
-
 
 lightbox.addEventListener(
     "click",
@@ -4454,7 +4436,6 @@ lightbox.addEventListener(
 
     }
 );
-
 
 document.addEventListener(
     "keydown",
@@ -4480,7 +4461,6 @@ const cursorGlow =
     document.getElementById(
         "cursorGlow"
     );
-
 
 document.addEventListener(
     "mousemove",
@@ -4531,7 +4511,6 @@ const tiltCards =
         ".project-card, .cert-card"
     );
 
-
 tiltCards.forEach(card => {
 
     card.addEventListener(
@@ -4542,10 +4521,8 @@ tiltCards.forEach(card => {
                 window.innerWidth < 900
             ) return;
 
-
             const rect =
                 card.getBoundingClientRect();
-
 
             const x =
                 event.clientX -
@@ -4555,23 +4532,19 @@ tiltCards.forEach(card => {
                 event.clientY -
                 rect.top;
 
-
             const centerX =
                 rect.width / 2;
 
             const centerY =
                 rect.height / 2;
 
-
             const rotateX =
                 ((y - centerY) /
                 centerY) * -2;
 
-
             const rotateY =
                 ((x - centerX) /
                 centerX) * 2;
-
 
             card.style.transform =
                 `perspective(900px)
@@ -4581,7 +4554,6 @@ tiltCards.forEach(card => {
 
         }
     );
-
 
     card.addEventListener(
         "mouseleave",
@@ -4594,7 +4566,6 @@ tiltCards.forEach(card => {
     );
 
 });
-
 
 </script>
 
