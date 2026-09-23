@@ -1,5 +1,7 @@
 # portfolio
-Personal portfolio showcasing my skills, projects, education, certifications, and experience in software development, AI/ML, and full-stack development.
+
+Personal portfolio showcasing my skills, projects, education, certifications, internship experience, and achievements in software development, AI/ML, cloud computing, and full-stack development.
+
 # Prudhvi Raju Mareedu — Portfolio
 
 <p align="center">
@@ -23,13 +25,13 @@ Personal portfolio showcasing my skills, projects, education, certifications, an
 
 ## 🌐 Live Portfolio
 
-🔗 **Portfolio:**  
+🔗 **Portfolio:**
 https://prudhvimareedu.github.io/portfolio/
 
-🔗 **GitHub:**  
+🔗 **GitHub:**
 https://github.com/prudhvimareedu
 
-🔗 **LinkedIn:**  
+🔗 **LinkedIn:**
 https://www.linkedin.com/in/prudhvi-mareedu-a79173314/
 
 ---
@@ -42,15 +44,16 @@ I enjoy building practical software applications and intelligent systems that so
 
 My technical interests include:
 
-- Software Development
-- Full Stack Development
-- Artificial Intelligence
-- Machine Learning
-- Deep Reinforcement Learning
-- Cloud Computing
-- REST API Development
-- Database Management
-- Problem Solving
+* Software Development
+* Full Stack Development
+* Artificial Intelligence
+* Machine Learning
+* Deep Reinforcement Learning
+* Computer Vision
+* Cloud Computing
+* REST API Development
+* Database Management
+* Problem Solving
 
 I continuously work on improving my programming and development skills through projects, internships, certifications and hands-on learning.
 
@@ -66,71 +69,73 @@ To begin my career as a software professional where I can apply my programming, 
 
 ## Programming Languages
 
-- C
-- C++
-- Python
-- Java
-- JavaScript
+* C
+* C++
+* Python
+* Java
+* JavaScript
 
 ## Web Technologies
 
-- HTML5
-- CSS3
-- JavaScript
-- Responsive Web Design
+* HTML5
+* CSS3
+* JavaScript
+* Responsive Web Design
 
 ## MERN Stack
 
-- MongoDB
-- Express.js
-- React.js
-- Node.js
+* MongoDB
+* Express.js
+* React.js
+* Node.js
 
 ## Backend & APIs
 
-- FastAPI
-- REST APIs
-- Node.js
-- Express.js
+* FastAPI
+* REST APIs
+* Node.js
+* Express.js
 
 ## Databases
 
-- MySQL
-- MongoDB
-- SQL
+* MySQL
+* MongoDB
+* SQL
 
 ## Artificial Intelligence & Machine Learning
 
-- Machine Learning
-- Deep Reinforcement Learning
-- AI/ML Concepts
-- Data Processing
-- Model Development
-- Model Evaluation
+* Machine Learning
+* Deep Reinforcement Learning
+* Computer Vision
+* AI/ML Concepts
+* Data Processing
+* Model Development
+* Model Evaluation
+* Reptile Search Algorithm
 
 ## Cloud & DevOps
 
-- AWS
-- Microsoft Azure
-- Docker
-- Kubernetes
-- Cloud Computing
+* AWS
+* Microsoft Azure
+* Docker
+* Kubernetes
+* Cloud Computing
 
 ## Tools
 
-- Git
-- GitHub
-- Visual Studio Code
-- Google Colab
-- Microsoft Office
+* Git
+* GitHub
+* Visual Studio Code
+* Google Colab
+* Microsoft Office
 
 ## Core Computer Science
 
-- Object-Oriented Programming
-- Database Management Systems
-- Operating Systems
-- Computer Networks
-- Data Structures & Algorithms
+* Object-Oriented Programming
+* Database Management Systems
+* Operating Systems
+* Computer Networks
+* Data Structures & Algorithms
 
 ---
 
@@ -142,57 +147,61 @@ To begin my career as a software professional where I can apply my programming, 
 
 https://github.com/prudhvimareedu/SLA-Aware-Cost-Optimized-Cloud-Auto-Scaling
 
+### 🌐 Live Demo
+
+https://sla-aware-cost-optimized-cloud-auto.onrender.com
+
 ### 📌 Description
 
 An intelligent cloud auto-scaling system developed using **Deep Reinforcement Learning (DRL)** to dynamically adjust cloud resources based on workload and system performance.
 
 The system aims to balance:
 
-- Application performance
-- Service Level Agreement (SLA) requirements
-- Resource utilization
-- Cloud infrastructure cost
+* Application performance
+* Service Level Agreement (SLA) requirements
+* Resource utilization
+* Cloud infrastructure cost
 
 ### ⚙️ Key Features
 
-- Intelligent cloud resource auto-scaling
-- Deep Reinforcement Learning based decision making
-- CPU utilization monitoring
-- Memory utilization monitoring
-- Response-time monitoring
-- Request-rate monitoring
-- SLA violation detection
-- Workload forecasting
-- Cost-aware resource management
-- Real-time monitoring dashboard
-- Explainable AI using SHAP
+* Intelligent cloud resource auto-scaling
+* Deep Reinforcement Learning based decision making
+* CPU utilization monitoring
+* Memory utilization monitoring
+* Response-time monitoring
+* Request-rate monitoring
+* SLA violation detection
+* Workload forecasting
+* Cost-aware resource management
+* Real-time monitoring dashboard
+* Explainable AI using SHAP
 
 ### 🧠 Technologies Used
 
-- Python
-- Deep Reinforcement Learning
-- FastAPI
-- React.js
-- Machine Learning
-- LSTM
-- SHAP
-- REST APIs
-- Cloud Computing
+* Python
+* Deep Reinforcement Learning
+* FastAPI
+* React.js
+* Machine Learning
+* LSTM
+* SHAP
+* REST APIs
+* Cloud Computing
 
 ### 🏗️ System Components
 
 The project contains multiple intelligent components including:
 
-- Transformer State Encoder
-- Resource Agent
-- Actor-Critic Architecture
-- Lagrangian Safe Reinforcement Learning
-- Workload Forecaster
-- LSTM-based forecasting
-- Prioritized Experience Replay
-- SLA-DRL Controller
-- PPO Fine-Tuning
-- SHAP-based Explainability
+* Transformer State Encoder
+* Resource Agent
+* Actor-Critic Architecture
+* Lagrangian Safe Reinforcement Learning
+* Workload Forecaster
+* LSTM-based forecasting
+* Prioritized Experience Replay
+* SLA-DRL Controller
+* PPO Fine-Tuning
+* SHAP-based Explainability
 
 ### 🎯 Objective
 
@@ -200,29 +209,67 @@ The primary objective is to automatically scale cloud resources while maintainin
 
 ---
 
-# 🛒 2. E-Commerce — Shop Wave
+# 🤟 2. Automated Sign Language Recognition Using Reptile Search Algorithm
+
+### 🔗 Repository
+
+https://github.com/prudhvimareedu/sign-language-rsa
+
+### 🌐 Live Demo
+
+https://sign-language-rsa-1.onrender.com
 
 ### 📌 Description
 
-Shop Wave is a responsive e-commerce website designed for fashion products.
+An AI-based sign language recognition system developed using **Computer Vision, Machine Learning and the Reptile Search Algorithm (RSA)**.
 
-The project focuses on creating a clean, user-friendly and responsive shopping interface using frontend web technologies.
+The system processes hand landmark features extracted from camera input and uses machine learning techniques to recognize sign language gestures.
 
-### ✨ Features
+### ⚙️ Key Features
 
-- Responsive design
-- Fashion product presentation
-- Interactive user interface
-- Clean navigation
-- Modern layout
-- Mobile-friendly design
-- User-focused experience
+* Real-time hand gesture recognition
+* Computer vision based hand detection
+* Hand landmark extraction
+* 63-dimensional hand landmark feature representation
+* Sign language dataset collection
+* Machine learning model training
+* Model evaluation
+* Reptile Search Algorithm based optimization
+* Real-time prediction
+* Web-based interface
+* Analytics and prediction APIs
 
-### 🧰 Technologies Used
+### 🧠 Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript
+* Python
+* Machine Learning
+* Computer Vision
+* OpenCV
+* MediaPipe
+* Reptile Search Algorithm
+* FastAPI
+* HTML
+* CSS
+* JavaScript
+
+### 🏗️ System Components
+
+The project includes multiple components such as:
+
+* Hand Detection
+* Hand Landmark Feature Extraction
+* Data Preprocessing
+* Machine Learning Inference
+* Model Training
+* Reptile Search Algorithm
+* Fitness Evaluation
+* Prediction API
+* Analytics API
+* Web Interface
+
+### 🎯 Objective
+
+The objective is to build an automated system capable of recognizing sign language gestures using computer vision and machine learning while exploring optimization through the Reptile Search Algorithm.
 
 ---
 
@@ -236,16 +283,16 @@ During my MERN Stack internship, I gained practical experience in modern full-st
 
 ### Responsibilities & Learning
 
-- Worked with the MERN stack
-- Developed responsive web interfaces
-- Worked with React.js
-- Worked with Node.js
-- Worked with Express.js
-- Used MongoDB for data management
-- Developed and consumed REST APIs
-- Learned frontend-backend integration
-- Improved understanding of web application architecture
-- Practiced building practical web applications
+* Worked with the MERN stack
+* Developed responsive web interfaces
+* Worked with React.js
+* Worked with Node.js
+* Worked with Express.js
+* Used MongoDB for data management
+* Developed and consumed REST APIs
+* Learned frontend-backend integration
+* Improved understanding of web application architecture
+* Practiced building practical web applications
 
 ---
 
@@ -285,18 +332,18 @@ During my MERN Stack internship, I gained practical experience in modern full-st
 
 ### Cisco
 
-- Introduction to Cybersecurity
+* Introduction to Cybersecurity
 
 ### Infosys Springboard
 
-- Programming using C++
-- Java Programming Fundamentals
-- Introduction to Python
-- Basics of Python
+* Programming using C++
+* Java Programming Fundamentals
+* Introduction to Python
+* Basics of Python
 
 ### Smart Interviews
 
-- Smart Coder
+* Smart Coder
 
 ---
 
@@ -310,10 +357,10 @@ Participated in an **8-hour PVPSIT–Think Scholars hackathon**, gaining practic
 
 Participated in an NSS environmental awareness camp focused on promoting awareness about:
 
-- Plastic pollution
-- Environmental conservation
-- Sustainable practices
-- Community awareness
+* Plastic pollution
+* Environmental conservation
+* Sustainable practices
+* Community awareness
 
 ---
 
@@ -321,27 +368,30 @@ Participated in an NSS environmental awareness camp focused on promoting awarene
 
 The portfolio website includes:
 
-- Modern professional UI
-- Responsive design
-- Dark theme
-- Light theme
-- Sun/Moon theme switch
-- Animated Aurora background
-- Moving light trails
-- Subtle animated particles
-- Glassmorphism-inspired cards
-- Smooth scrolling
-- Scroll reveal animations
-- Interactive navigation
-- Active section highlighting
-- Mobile navigation menu
-- Project showcase
-- Skills section
-- Education timeline
-- Certifications section
-- Achievements section
-- Contact section
-- GitHub and LinkedIn integration
+* Modern professional UI
+* Responsive design
+* Dark theme
+* Light theme
+* Sun/Moon theme switch
+* Animated Aurora background
+* Moving light trails
+* Subtle animated background effects
+* Glassmorphism-inspired cards
+* Smooth scrolling
+* Scroll reveal animations
+* Interactive navigation
+* Active section highlighting
+* Mobile navigation menu
+* Project showcase
+* GitHub repository links
+* Live demo links
+* Skills section
+* Education section
+* Certifications section
+* Certificate lightbox preview
+* Achievements section
+* Contact section
+* GitHub and LinkedIn integration
 
 ---
 
@@ -349,15 +399,15 @@ The portfolio website includes:
 
 The portfolio uses a modern visual design based on:
 
-- Dark navy backgrounds
-- Purple and cyan gradients
-- Glass-style cards
-- Smooth transitions
-- Animated light trails
-- Responsive layouts
-- Minimal and professional UI
+* Dark navy backgrounds
+* Purple and cyan gradients
+* Glass-style cards
+* Smooth transitions
+* Animated light trails
+* Responsive layouts
+* Minimal and professional UI
 
-The website also supports both:
+The website supports both:
 
 **🌙 Dark Mode**
 
@@ -371,10 +421,10 @@ and
 
 The portfolio is designed to work across:
 
-- 💻 Desktop
-- 🖥️ Laptop
-- 📱 Mobile
-- 📟 Tablet
+* 💻 Desktop
+* 🖥️ Laptop
+* 📱 Mobile
+* 📟 Tablet
 
 The navigation and content automatically adapt to different screen sizes.
 
@@ -382,14 +432,14 @@ The navigation and content automatically adapt to different screen sizes.
 
 # ⚡ Technologies Used in Portfolio
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Website structure |
-| CSS3 | Styling and animations |
-| JavaScript | Interactivity |
-| Git | Version control |
-| GitHub | Source code hosting |
-| GitHub Pages | Website deployment |
+| Technology   | Purpose                |
+| ------------ | ---------------------- |
+| HTML5        | Website structure      |
+| CSS3         | Styling and animations |
+| JavaScript   | Interactivity          |
+| Git          | Version control        |
+| GitHub       | Source code hosting    |
+| GitHub Pages | Website deployment     |
 
 ---
 
@@ -401,4 +451,55 @@ The portfolio is intentionally kept simple and beginner-friendly.
 portfolio/
 │
 ├── index.html
-└── README.md
+├── README.md
+│
+└── IMAGES/
+    ├── Cybersecurity.jpg
+    ├── programmingusingc++.png
+    ├── javaprogrammingfundamentals.png
+    ├── introductiontopython.png
+    ├── basicsofpython.png
+    └── Smart Interviews.png
+```
+
+---
+
+# 🔗 Project Links
+
+## SLA AutoScaler
+
+**GitHub:**
+https://github.com/prudhvimareedu/SLA-Aware-Cost-Optimized-Cloud-Auto-Scaling
+
+**Live Demo:**
+https://sla-aware-cost-optimized-cloud-auto.onrender.com
+
+## Sign Language RSA
+
+**GitHub:**
+https://github.com/prudhvimareedu/sign-language-rsa
+
+**Live Demo:**
+https://sign-language-rsa-1.onrender.com
+
+---
+
+# 👤 Author
+
+**Mareedu Prudhvi Raju**
+
+**Software Developer | AI/ML Enthusiast | Full Stack Developer**
+
+📧 Email: [prudhvimareedu89@gmail.com](mailto:prudhvimareedu89@gmail.com)
+
+🔗 GitHub:
+https://github.com/prudhvimareedu
+
+🔗 LinkedIn:
+https://www.linkedin.com/in/prudhvi-mareedu-a79173314/
+
+---
+
+<p align="center">
+  <b>Built with HTML, CSS and JavaScript ❤️</b>
+</p>
