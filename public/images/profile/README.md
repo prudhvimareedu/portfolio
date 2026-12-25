@@ -1,24 +1,27 @@
-# Profile Portrait Replacement Guide
+# Profile Portrait & Avatar Replacement Guide
 
-The portfolio currently uses `avatar-placeholder.svg` as a clean temporary developer graphic so the layout works out of the box (no cartoon/portrait file existed in the original repository).
+The hero section currently displays the temporary 3D-style cartoon developer illustration at:
+
+```text
+public/images/developer-avatar.png
+```
+
+If `developer-avatar.png` is missing or fails to load, `HeroAvatarStage.jsx` automatically falls back to `public/images/profile/avatar-placeholder.svg`.
 
 ## How to replace it with your real photograph
 
-1. Export a crisp portrait photo (recommended: **4:5 or square**, at least `800×960px`, WebP or JPG, under 250 KB).
-2. Save it inside this folder as:
-   ```text
-   public/images/profile/profile-photo.webp
-   ```
-   (or `.jpg` / `.png`).
-3. Open `src/data/profile.js` and update `avatar`:
-   ```js
-   avatar: {
-     src: 'images/profile/profile-photo.webp',
-     fallbackSrc: 'images/profile/avatar-placeholder.svg',
-     alt: 'Mareedu Prudhvi Raju — Software Developer',
-     isPlaceholder: false,
-   },
-   ```
-4. Commit and push — GitHub Actions automatically rebuilds and deploys the updated portrait.
+1. Export a crisp portrait photo (recommended: **1:1 square**, at least `900×900px`, PNG or WebP).
+2. Overwrite `public/images/developer-avatar.png` (or save `public/images/profile/profile-photo.webp` and update `avatar.src` in `src/data/profile.js`).
+3. Set `isPlaceholder: false` and update `alt` in `src/data/profile.js`.
+4. Commit and push — no hero component edits required.
 
-If the configured image ever fails to load, `ProfileVisual.jsx` automatically falls back to `avatar-placeholder.svg`.
+## Optional: Future True 3D Character Model (`.glb` / `.gltf`)
+
+To mount a genuine 360-degree rotatable 3D mesh instead of the raster image:
+1. Place the model at `public/models/developer-avatar.glb`.
+2. Set `avatar.model3dUrl` in `src/data/profile.js`.
+3. Complete the loader inside `src/components/three/AvatarModelSlot.jsx`.
+
+## Optional: Direct Resume PDF Download
+
+Drop your PDF at `public/resume/Mareedu-Prudhvi-Raju-Resume.pdf` and set `resume.pdfUrl` in `src/data/profile.js`. Until then, **Download Resume** opens a printable preview generated strictly from your verified portfolio data.

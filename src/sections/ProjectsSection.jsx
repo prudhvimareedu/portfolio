@@ -20,7 +20,7 @@ export function ProjectsSection() {
         description="Software, AI/ML, computer vision, and cloud auto-scaling systems built end to end."
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => {
           const isExpanded = expandedId === project.id;
 

@@ -1,22 +1,28 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
 import { gsap, registerGsap } from '../animations/gsapConfig';
 import { MOTION_EASE } from '../animations/presets';
 import { profile } from '../data/profile';
 import { usePrefersReducedMotion } from '../hooks';
-import { ProfileVisual } from '../components/ProfileVisual';
+import { assetUrl } from '../utils/assetUrl';
+import { HeroAvatarStage } from '../components/HeroAvatarStage';
 import { WebGLFallback } from '../components/three/WebGLFallback';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { Icon } from '../components/ui/Icon';
 
-// Lazy-load Three.js / React Three Fiber so initial text paint stays instant
+// Lazy-load Three.js / React Three Fiber so initial hero text paints immediately
 const HeroScene = lazy(() => import('../components/three/HeroScene'));
 
-export function HeroSection() {
+export function HeroSection({ onOpenResume }) {
   const heroRef = useRef(null);
+  const orbitDragRef = useRef({ dragging: false, rotX: 0.12, rotY: 0, velX: 0, velY: 0 });
   const reducedMotion = usePrefersReducedMotion();
+
+  const primarySocials = profile.socialLinks.filter((link) => link.primaryHero);
+  const codingProfiles = profile.socialLinks.filter((link) => !link.primaryHero);
+  const hasPdfResume = Boolean(profile.resume?.pdfUrl);
 
   useEffect(() => {
     const scope = heroRef.current;
@@ -24,17 +30,29 @@ export function HeroSection() {
 
     registerGsap();
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-hero]',
-        { opacity: 0, y: 28 },
+      const tl = gsap.timeline({ defaults: { ease: MOTION_EASE.expoOut } });
+
+      tl.fromTo(
+        '[data-hero-item]',
+        { opacity: 0, y: 26 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.82,
           stagger: 0.08,
-          ease: MOTION_EASE.expoOut,
           clearProps: 'transform,opacity',
         },
+      ).fromTo(
+        '[data-hero-stage]',
+        { opacity: 0, scale: 0.94, y: 28 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.95,
+          clearProps: 'transform,opacity',
+        },
+        '-=0.55',
       );
     }, scope);
 
@@ -45,29 +63,29 @@ export function HeroSection() {
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-[100svh] items-center overflow-x-clip pb-16 pt-28 sm:pt-32 lg:pt-36"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-x-clip pb-12 pt-28 sm:pt-32 lg:pb-16 lg:pt-28"
     >
-      {/* Interactive 3D backdrop */}
+      {/* Subtle perspective floor grid accent */}
+      <div className="hero-perspective-floor" aria-hidden="true" />
+
+      {/* Interactive 3D orbital backdrop */}
       <Suspense fallback={<WebGLFallback />}>
-        <HeroScene />
+        <HeroScene dragStateRef={orbitDragRef} model3dUrl={profile.avatar.model3dUrl} />
       </Suspense>
 
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[1.22fr_0.78fr] lg:gap-10">
-          {/* Primary Copy */}
-          <div className="max-w-3xl space-y-6">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 xl:gap-14">
+          {/* LEFT COLUMN — Editorial Identity & CTAs */}
+          <div className="max-w-2xl space-y-5 sm:space-y-6">
             {profile.availability.active && (
-              <div data-hero>
+              <div data-hero-item>
                 <Badge variant="status" className="px-4 py-1.5 text-xs font-medium">
-                  <span
-                    className="relative flex h-2 w-2"
-                    aria-hidden="true"
-                  >
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
                     <span
                       className="absolute inline-flex h-full w-full rounded-full opacity-75"
                       style={{
                         backgroundColor: 'var(--accent-success)',
-                        animation: 'pulseStatus 2.2s ease-in-out infinite',
+                        animation: reducedMotion ? 'none' : 'pulseStatus 2.2s ease-in-out infinite',
                       }}
                     />
                     <span
@@ -80,22 +98,30 @@ export function HeroSection() {
               </div>
             )}
 
-            <h1
-              data-hero
-              className="font-bold"
-              style={{
-                fontSize: 'var(--text-hero)',
-                lineHeight: 'var(--leading-tight)',
-                letterSpacing: 'var(--tracking-tight)',
-                color: 'var(--text-heading)',
-              }}
-            >
-              {profile.name}
-              <span className="text-gradient">.</span>
-            </h1>
+            <div data-hero-item className="space-y-2">
+              <p
+                className="font-mono text-xs font-semibold uppercase tracking-[0.22em] sm:text-[13px]"
+                style={{ color: 'var(--accent-cyan-soft)' }}
+              >
+                {profile.name}
+              </p>
+
+              <h1
+                className="font-bold"
+                style={{
+                  fontSize: 'var(--text-hero)',
+                  lineHeight: 'var(--leading-tight)',
+                  letterSpacing: 'var(--tracking-tight)',
+                  color: 'var(--text-heading)',
+                }}
+              >
+                {profile.headline}
+                <span className="text-gradient">.</span>
+              </h1>
+            </div>
 
             <p
-              data-hero
+              data-hero-item
               className="text-gradient font-display font-semibold"
               style={{ fontSize: 'var(--text-xl)', lineHeight: 1.35 }}
             >
@@ -103,66 +129,120 @@ export function HeroSection() {
             </p>
 
             <p
-              data-hero
-              className="max-w-2xl text-base leading-[1.8] sm:text-[1.0625rem]"
+              data-hero-item
+              className="max-w-xl text-base leading-[1.8] sm:text-[1.0625rem]"
               style={{ color: 'var(--text-secondary)' }}
             >
               {profile.heroSummary}
             </p>
 
-            {/* Primary CTA + preserved coding/social profile links */}
-            <div data-hero className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Primary CTA row */}
+            <div data-hero-item className="flex flex-wrap items-center gap-3 pt-2">
               <Button href="#projects" variant="primary" size="lg">
-                Explore Projects
+                Explore My Work
                 <ArrowDownRight className="h-4 w-4" />
               </Button>
 
-              <Button href="#contact" variant="outline" size="lg">
-                Get in Touch
-                <ArrowUpRight className="h-4 w-4" />
-              </Button>
+              {hasPdfResume ? (
+                <Button
+                  href={assetUrl(profile.resume.pdfUrl)}
+                  download={profile.resume.fileName}
+                  variant="outline"
+                  size="lg"
+                >
+                  <FileText className="h-4 w-4" />
+                  Download Resume
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  onClick={onOpenResume}
+                  variant="outline"
+                  size="lg"
+                >
+                  <FileText className="h-4 w-4" />
+                  Download Resume
+                </Button>
+              )}
             </div>
 
-            <div data-hero className="flex flex-wrap items-center gap-2.5 pt-2">
-              {profile.socialLinks.map((link) => (
+            {/* GitHub & LinkedIn prominent links */}
+            <div data-hero-item className="flex flex-wrap items-center gap-2.5 pt-1">
+              {primarySocials.map((link) => (
                 <a
                   key={link.id}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-accent)] hover:text-[var(--text-heading)]"
+                  className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-accent)] hover:text-[var(--text-heading)]"
                   style={{
-                    borderColor: 'var(--border-subtle)',
+                    borderColor: 'var(--border-strong)',
                     backgroundColor: 'var(--bg-glass)',
-                    color: 'var(--text-secondary)',
+                    color: 'var(--text-primary)',
                   }}
                 >
                   <Icon name={link.icon} className="h-3.5 w-3.5" />
                   <span>{link.label}</span>
-                  <ArrowUpRight className="h-3 w-3 opacity-60" />
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-65" />
                 </a>
               ))}
-            </div>
 
-            {/* Subtle scroll cue */}
-            <div
-              data-hero
-              className="hidden items-center gap-3 pt-8 font-mono text-[11px] uppercase tracking-[0.18em] sm:flex"
-              style={{ color: 'var(--text-muted)' }}
+              {/* Secondary coding profiles kept preserved & accessible */}
+              <div className="flex flex-wrap items-center gap-2 sm:border-l sm:pl-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
+                {codingProfiles.map((link) => (
+                  <a
+                    key={link.id}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${link.label} profile (${link.handle})`}
+                    title={`${link.label}: ${link.handle}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--border-accent)] hover:text-[var(--accent-cyan-soft)]"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      backgroundColor: 'var(--bg-subtle)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
+                    <Icon name={link.icon} className="h-3 w-3" />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN — Dimensional Cartoon Developer Character Stage */}
+          <div data-hero-stage className="relative lg:justify-self-end">
+            <HeroAvatarStage dragStateRef={orbitDragRef} />
+          </div>
+        </div>
+
+        {/* Scroll cue indicator */}
+        <div
+          data-hero-item
+          className="mt-12 hidden items-center justify-center sm:flex lg:mt-10"
+        >
+          <a
+            href="#about"
+            className="group inline-flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] transition-colors hover:text-[var(--accent-cyan-soft)]"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <span>Scroll to explore</span>
+            <span
+              className="flex h-8 w-5 justify-center rounded-full border p-1"
+              style={{ borderColor: 'var(--border-strong)' }}
+              aria-hidden="true"
             >
               <span
-                className="h-px w-12"
-                style={{ backgroundImage: 'var(--gradient-brand)' }}
-                aria-hidden="true"
+                className="h-2 w-1 rounded-full"
+                style={{
+                  backgroundImage: 'var(--gradient-brand)',
+                  animation: reducedMotion ? 'none' : 'scrollDot 1.9s ease-in-out infinite',
+                }}
               />
-              Scroll to explore
-            </div>
-          </div>
-
-          {/* Dedicated Replaceable Portrait Visual */}
-          <div data-hero className="lg:justify-self-end">
-            <ProfileVisual />
-          </div>
+            </span>
+          </a>
         </div>
       </Container>
     </section>

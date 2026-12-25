@@ -1,4 +1,4 @@
-import { Activity, Cloud, Cpu, Hand, ScanEye, Sparkles } from 'lucide-react';
+import { Activity, Bot, Cloud, Cpu, FileText, Hand, MessageSquare, ScanEye, Sparkles } from 'lucide-react';
 import { assetUrl } from '../utils/assetUrl';
 
 /**
@@ -95,6 +95,75 @@ export function ProjectVisual({ project }) {
               }}
             />
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (project.visualVariant === 'skillora-ai') {
+    return (
+      <div
+        className="relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden rounded-[var(--radius-lg)] border p-5"
+        style={{
+          borderColor: 'var(--border-subtle)',
+          background:
+            'radial-gradient(circle at 20% 80%, rgba(6,182,212,0.28), transparent 55%), radial-gradient(circle at 82% 20%, rgba(139,92,246,0.28), transparent 55%), var(--bg-elevated)',
+        }}
+        aria-hidden="true"
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-30"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, var(--grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+          }}
+        />
+
+        <div className="relative flex items-center justify-between">
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]"
+            style={{
+              borderColor: 'var(--border-strong)',
+              backgroundColor: 'var(--bg-glass-strong)',
+              color: 'var(--accent-purple-soft)',
+            }}
+          >
+            <Bot className="h-3 w-3" />
+            Gemini AI Suite
+          </span>
+          <Sparkles className="h-4 w-4" style={{ color: 'var(--accent-cyan-soft)' }} />
+        </div>
+
+        <div className="relative my-auto grid grid-cols-3 gap-2.5">
+          {[
+            { label: 'AI Chat', icon: MessageSquare, color: 'var(--accent-cyan-soft)' },
+            { label: 'Resume Lab', icon: FileText, color: 'var(--accent-purple-soft)' },
+            { label: 'Interviews', icon: Bot, color: 'var(--accent-blue-soft)' },
+          ].map((tile, idx) => {
+            const TileIcon = tile.icon;
+            return (
+              <div
+                key={tile.label}
+                className="flex flex-col items-center gap-1.5 rounded-xl border px-2 py-3 text-center backdrop-blur-md transition-transform duration-500 group-hover:-translate-y-1"
+                style={{
+                  borderColor: idx === 1 ? 'var(--border-accent)' : 'var(--border-subtle)',
+                  backgroundColor: 'var(--bg-glass-strong)',
+                  transitionDelay: `${idx * 60}ms`,
+                }}
+              >
+                <TileIcon className="h-4 w-4" style={{ color: tile.color }} />
+                <span className="font-mono text-[10px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                  {tile.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="relative flex items-center justify-between font-mono text-[10px]" style={{ color: 'var(--text-secondary)' }}>
+          <span>React + FastAPI</span>
+          <span style={{ color: 'var(--accent-cyan-soft)' }}>PostgreSQL • OAuth</span>
         </div>
       </div>
     );

@@ -1,5 +1,5 @@
 import { ArrowUp, Mail } from 'lucide-react';
-import { navItems } from '../data/navigation';
+import { navItems, secondaryNavItems } from '../data/navigation';
 import { profile } from '../data/profile';
 import { Container } from './ui/Container';
 import { Icon } from './ui/Icon';
@@ -42,7 +42,7 @@ export function Footer() {
                 Navigation
               </p>
               <ul className="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
-                {navItems.slice(0, 6).map((item) => (
+                {[...navItems, ...secondaryNavItems].map((item) => (
                   <li key={item.id}>
                     <a
                       href={item.href}

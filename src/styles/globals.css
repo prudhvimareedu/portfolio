@@ -58,7 +58,6 @@
   :focus-visible {
     outline: 2px solid var(--accent-cyan);
     outline-offset: 3px;
-    border-radius: 6px;
   }
 
   /* Refined custom scrollbar */
@@ -138,6 +137,40 @@
   left: 34%;
   background: radial-gradient(circle, var(--orb-blue), transparent 70%);
   animation: orbFloatC 25s ease-in-out infinite alternate;
+}
+
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 14% 22%, rgba(167, 139, 250, 0.85), transparent),
+    radial-gradient(1.4px 1.4px at 32% 68%, rgba(34, 211, 238, 0.8), transparent),
+    radial-gradient(1.8px 1.8px at 56% 18%, rgba(96, 165, 250, 0.85), transparent),
+    radial-gradient(1.2px 1.2px at 78% 36%, rgba(167, 139, 250, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 88% 72%, rgba(34, 211, 238, 0.75), transparent),
+    radial-gradient(1.3px 1.3px at 24% 84%, rgba(96, 165, 250, 0.65), transparent),
+    radial-gradient(1.4px 1.4px at 66% 80%, rgba(167, 139, 250, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 44% 42%, rgba(34, 211, 238, 0.6), transparent);
+  animation: particleTwinkle 7s ease-in-out infinite alternate;
+}
+
+.hero-perspective-floor {
+  position: absolute;
+  inset-inline: -15%;
+  bottom: 0;
+  height: 36vh;
+  pointer-events: none;
+  z-index: -12;
+  opacity: 0.42;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(600px) rotateX(68deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, black 0%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to top, black 0%, transparent 92%);
 }
 
 .ambient-noise {
@@ -262,6 +295,44 @@
 @keyframes floatGentle {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
+}
+
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(12px); opacity: 0.25; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes particleTwinkle {
+  0% { opacity: 0.35; transform: translateY(0); }
+  100% { opacity: 0.78; transform: translateY(-10px); }
+}
+
+/* ==========================================================================
+   PRINT STYLES — Clean PDF export for ResumeModal
+   ========================================================================== */
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+    color: #0f172a !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #printable-resume {
+    position: fixed;
+    inset: 0;
+    overflow: visible !important;
+    max-height: none !important;
+    padding: 16px !important;
+  }
+  .no-print {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================

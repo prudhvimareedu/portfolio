@@ -1,19 +1,20 @@
 /**
- * Core identity, bio, availability, contact details, coding profiles, and replaceable avatar slot.
+ * Core identity, bio, availability, contact details, coding profiles, resume & avatar config.
  * All information is strictly preserved from the original repository (index.html + README.md).
  */
 export const profile = {
   brand: 'Prudhvi',
-  name: 'Prudhvi Raju Mareedu',
+  name: 'Mareedu Prudhvi Raju',
   fullName: 'Mareedu Prudhvi Raju',
-  roleHeadline: 'Software Developer | AI/ML Enthusiast | Full Stack Developer',
+  headline: 'Software Developer',
+  roleHeadline: 'AI/ML Enthusiast | Full Stack Developer',
   roleSegments: ['Software Developer', 'AI/ML Enthusiast', 'Full Stack Developer'],
   availability: {
     active: true,
     label: 'Available for opportunities',
   },
   heroSummary:
-    'I am a 2026 B.Tech graduate in Information Technology, passionate about building practical software systems, full-stack applications, and intelligent solutions using Artificial Intelligence and Machine Learning.',
+    '2026 B.Tech IT graduate building practical software systems, scalable full-stack web applications, and intelligent solutions powered by AI and Machine Learning.',
   about: {
     title: 'Get to know me better',
     paragraphs: [
@@ -39,12 +40,22 @@ export const profile = {
   email: 'prudhvimareedu89@gmail.com',
   location: 'Vijayawada, Andhra Pradesh, India',
   portfolioUrl: 'https://prudhvimareedu.github.io/portfolio/',
-  // Replace `src` with 'images/profile/profile-photo.webp' once you drop your real portrait in public/images/profile/
+  // Replace `public/images/developer-avatar.png` with your own photograph later
+  // (no component changes required). If missing, gracefully falls back to fallbackSrc.
   avatar: {
-    src: 'images/profile/avatar-placeholder.svg',
+    src: 'images/developer-avatar.png',
     fallbackSrc: 'images/profile/avatar-placeholder.svg',
-    alt: 'Temporary developer avatar placeholder for Mareedu Prudhvi Raju',
+    alt: 'Stylized 3D cartoon developer illustration representing Mareedu Prudhvi Raju',
     isPlaceholder: true,
+    // Flip to true and provide a .glb/.gltf URL when ready to mount a genuine 3D character mesh
+    model3dUrl: null,
+  },
+  // Drop your signed PDF at public/resume/Prudhvi-Raju-Mareedu-Resume.pdf and set pdfUrl below
+  // to enable direct file download. Until then, the button opens a printable ATS-friendly preview
+  // built strictly from your verified portfolio data.
+  resume: {
+    pdfUrl: null,
+    fileName: 'Mareedu-Prudhvi-Raju-Resume.pdf',
   },
   socialLinks: [
     {
@@ -54,6 +65,7 @@ export const profile = {
       url: 'https://github.com/prudhvimareedu',
       icon: 'github',
       category: 'code',
+      primaryHero: true,
     },
     {
       id: 'linkedin',
@@ -62,6 +74,7 @@ export const profile = {
       url: 'https://www.linkedin.com/in/prudhvi-mareedu-a79173314/',
       icon: 'linkedin',
       category: 'social',
+      primaryHero: true,
     },
     {
       id: 'leetcode',
@@ -70,6 +83,7 @@ export const profile = {
       url: 'https://leetcode.com/u/M_Prudhvi_/',
       icon: 'leetcode',
       category: 'competitive',
+      primaryHero: false,
     },
     {
       id: 'codechef',
@@ -78,6 +92,7 @@ export const profile = {
       url: 'https://www.codechef.com/users/prudhvi1266',
       icon: 'codechef',
       category: 'competitive',
+      primaryHero: false,
     },
     {
       id: 'smartinterviews',
@@ -86,6 +101,7 @@ export const profile = {
       url: 'https://smartinterviews.in/profile/22501a1266',
       icon: 'smartinterviews',
       category: 'competitive',
+      primaryHero: false,
     },
   ],
   interests: [

@@ -67,7 +67,7 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav
-            className="hidden items-center gap-0.5 xl:flex"
+            className="hidden items-center gap-0.5 lg:flex"
             aria-label="Primary navigation"
           >
             {navItems.map((item) => {
@@ -100,7 +100,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors xl:hidden"
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border transition-colors lg:hidden"
               style={{
                 borderColor: 'var(--border-strong)',
                 backgroundColor: 'var(--bg-glass)',
@@ -115,7 +115,7 @@ export function Navbar() {
         {/* Mobile / Tablet Navigation Drawer */}
         {menuOpen && (
           <div
-            className="fixed inset-0 top-[4.8rem] z-[var(--z-drawer)] p-4 xl:hidden"
+            className="fixed inset-0 top-[4.8rem] z-[var(--z-drawer)] p-4 lg:hidden"
             onClick={(event) => {
               if (event.target === event.currentTarget) setMenuOpen(false);
             }}

@@ -5,6 +5,7 @@ import { CertificateLightbox } from './components/CertificateLightbox';
 import { CursorGlow } from './components/CursorGlow';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ResumeModal } from './components/ResumeModal';
 import { ScrollProgress } from './components/ScrollProgress';
 import { AboutSection } from './sections/AboutSection';
 import { AchievementsSection } from './sections/AchievementsSection';
@@ -23,6 +24,7 @@ function AmbientBackdrop() {
       <div className="ambient-orb ambient-orb--purple" />
       <div className="ambient-orb ambient-orb--cyan" />
       <div className="ambient-orb ambient-orb--blue" />
+      <div className="ambient-particles" />
       <div className="ambient-noise" />
     </div>
   );
@@ -30,6 +32,7 @@ function AmbientBackdrop() {
 
 export function App() {
   const [activeCertificateIndex, setActiveCertificateIndex] = useState(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
     <ThemeProvider>
@@ -48,7 +51,7 @@ export function App() {
         <Navbar />
 
         <main id="main-content">
-          <HeroSection />
+          <HeroSection onOpenResume={() => setResumeOpen(true)} />
           <AboutSection />
           <SkillsSection />
           <ProjectsSection />
@@ -66,6 +69,11 @@ export function App() {
           activeIndex={activeCertificateIndex}
           onClose={() => setActiveCertificateIndex(null)}
           onChangeIndex={setActiveCertificateIndex}
+        />
+
+        <ResumeModal
+          isOpen={resumeOpen}
+          onClose={() => setResumeOpen(false)}
         />
       </div>
     </ThemeProvider>

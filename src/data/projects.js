@@ -1,5 +1,6 @@
 /**
- * Featured projects with full technical metadata preserved from original index.html and README.md.
+ * Featured projects with full technical metadata preserved from the original portfolio
+ * and verified Skillora repository.
  * To replace an abstract visual with a real screenshot, drop the image into public/projects/
  * and set `image: 'projects/<filename>'`.
  */
@@ -68,6 +69,39 @@ export const projects = [
     githubUrl: 'https://github.com/prudhvimareedu/sign-language-rsa',
     liveUrl: 'https://sign-language-rsa-1.onrender.com',
     visualVariant: 'cv-rsa',
+    image: null,
+  },
+  {
+    id: 'skillora',
+    number: 'PROJECT 03',
+    shortTitle: 'Skillora',
+    title: 'Skillora — AI-Powered Learning and Career Development Platform',
+    category: 'Full Stack • Generative AI',
+    summary:
+      'A full-stack AI-powered learning and career development platform uniting Google Gemini AI chat assistance, resume analysis, text summarization, and interview preparation with role-based authentication and admin analytics.',
+    objective:
+      'Make AI-powered learning and career preparation tools accessible in one unified full-stack web platform.',
+    tags: ['React.js', 'FastAPI', 'Python', 'PostgreSQL', 'Gemini AI', 'JWT', 'OAuth', 'Render'],
+    keyFeatures: [
+      'AI Chat Assistant for interactive technical Q&A',
+      'AI Resume Analyzer with improvement guidance',
+      'AI Text Summarizer for lengthy study materials',
+      'AI Interview Preparation & answer evaluation',
+      'User auth, Google OAuth & role-based Admin Dashboard',
+      'Subscription tiers, usage tracking & contact enquiries',
+    ],
+    components: [
+      'React 18 Frontend (User & Admin)',
+      'FastAPI Backend & REST APIs',
+      'Google Gemini AI Integration',
+      'Supabase PostgreSQL Database',
+      'SQLAlchemy ORM & Pydantic',
+      'JWT Access / Refresh Tokens',
+      'Render Cloud Deployment',
+    ],
+    githubUrl: 'https://github.com/prudhvimareedu/skillora-ai-powered-learning-platform',
+    liveUrl: 'https://skillora-frontend-pofi.onrender.com',
+    visualVariant: 'skillora-ai',
     image: null,
   },
 ];
