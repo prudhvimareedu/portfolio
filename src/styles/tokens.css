@@ -1,0 +1,79 @@
+/* ==========================================================================
+   DESIGN TOKENS — Scale, Rhythm, Radii, Elevation & Breakpoints
+   Breakpoints (matches Tailwind defaults & custom fluid layout):
+     sm: 640px | md: 768px | lg: 1024px | xl: 1280px | 2xl: 1536px
+   ========================================================================== */
+
+:root {
+  /* Typography Families */
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Typography Scale */
+  --text-xs: 0.75rem;                                /* 12px */
+  --text-sm: 0.875rem;                               /* 14px */
+  --text-base: 1rem;                                 /* 16px */
+  --text-lg: clamp(1.0625rem, 1.2vw, 1.1875rem);     /* 17–19px */
+  --text-xl: clamp(1.2rem, 1.6vw, 1.4rem);           /* 19–22px */
+  --text-2xl: clamp(1.45rem, 2.2vw, 1.85rem);        /* 23–30px */
+  --text-3xl: clamp(1.9rem, 3.2vw, 2.5rem);          /* 30–40px */
+  --text-4xl: clamp(2.35rem, 4.8vw, 3.5rem);         /* 38–56px */
+  --text-hero: clamp(2.85rem, 6.2vw, 5.4rem);        /* 46–86px */
+
+  /* Tracking & Line-height */
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.8;
+  --tracking-tight: -0.04em;
+  --tracking-snug: -0.02em;
+  --tracking-wide: 0.14em;
+
+  /* Spacing System */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section: clamp(4.75rem, 8.5vw, 7.75rem);
+
+  /* Layout Containers */
+  --container-max: 1220px;
+  --container-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --nav-height: 4.5rem;
+
+  /* Border Radius System */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2.125rem;
+  --radius-pill: 9999px;
+
+  /* Motion / Easing Presets */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-standard: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+
+  /* Z-Index Layers */
+  --z-bg: -20;
+  --z-canvas: -10;
+  --z-cursor: -5;
+  --z-base: 1;
+  --z-header: 50;
+  --z-progress: 60;
+  --z-drawer: 70;
+  --z-modal: 100;
+}

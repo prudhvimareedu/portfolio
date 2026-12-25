@@ -1,0 +1,77 @@
+/**
+ * Combined technical & soft skills strictly sourced from original index.html and README.md.
+ */
+export const skillCategories = [
+  {
+    id: 'programming',
+    title: 'Programming Languages',
+    icon: 'code-2',
+    accent: 'purple',
+    span: 'md:col-span-2',
+    items: ['C', 'C++', 'Python', 'Java', 'JavaScript'],
+  },
+  {
+    id: 'mern',
+    title: 'MERN Stack',
+    icon: 'layers',
+    accent: 'cyan',
+    span: 'md:col-span-2',
+    items: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+  },
+  {
+    id: 'aiml',
+    title: 'AI / Machine Learning',
+    icon: 'brain-circuit',
+    accent: 'blue',
+    span: 'md:col-span-2',
+    items: [
+      'Machine Learning',
+      'Deep Reinforcement Learning',
+      'Computer Vision',
+      'Reptile Search Algorithm',
+      'Data Processing',
+      'Model Development',
+      'Model Evaluation',
+    ],
+  },
+  {
+    id: 'web',
+    title: 'Web & APIs',
+    icon: 'globe',
+    accent: 'purple',
+    span: 'md:col-span-1',
+    items: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'FastAPI', 'REST APIs'],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    icon: 'database',
+    accent: 'cyan',
+    span: 'md:col-span-1',
+    items: ['SQL', 'MySQL', 'MongoDB'],
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & DevOps',
+    icon: 'cloud',
+    accent: 'blue',
+    span: 'md:col-span-2',
+    items: ['AWS', 'Microsoft Azure', 'Docker', 'Kubernetes', 'Cloud Computing'],
+  },
+  {
+    id: 'core-cs',
+    title: 'Core CS',
+    icon: 'cpu',
+    accent: 'purple',
+    span: 'md:col-span-1',
+    items: ['OOP', 'DBMS', 'Operating Systems', 'Computer Networks', 'Data Structures & Algorithms'],
+  },
+  {
+    id: 'tools-soft',
+    title: 'Tools & Soft Skills',
+    icon: 'wrench',
+    accent: 'cyan',
+    span: 'md:col-span-1',
+    items: ['Git', 'GitHub', 'VS Code', 'Google Colab', 'MS Office', 'Problem Solving', 'Communication'],
+  },
+];

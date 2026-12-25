@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#05050b"/>
+      <stop offset="50%" stop-color="#0b0d1f"/>
+      <stop offset="100%" stop-color="#061422"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 180) scale(420)">
+      <stop stop-color="#8b5cf6" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 440) scale(400)">
+      <stop stop-color="#06b6d4" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="80" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6"/>
+      <stop offset="0.5" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="30" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="96" y="190" fill="#22d3ee" font-family="ui-monospace, monospace" font-size="22" font-weight="700" letter-spacing="4">PORTFOLIO</text>
+  <text x="96" y="310" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="82" font-weight="800" letter-spacing="-3">Prudhvi Raju Mareedu</text>
+  <text x="96" y="378" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="600">Software Developer • AI/ML Enthusiast • Full Stack Developer</text>
+  <text x="96" y="470" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="24">prudhvimareedu.github.io/portfolio</text>
+</svg>

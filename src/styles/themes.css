@@ -1,0 +1,133 @@
+/* ==========================================================================
+   THEME TOKENS — Dark (Default) & Light
+   Synced via html[data-theme] + .dark/.light class
+   ========================================================================== */
+
+:root,
+html.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-canvas: #05050b;
+  --bg-elevated: #0a0b16;
+  --bg-subtle: rgba(15, 18, 36, 0.72);
+  --bg-glass: rgba(255, 255, 255, 0.038);
+  --bg-glass-strong: rgba(12, 14, 28, 0.78);
+  --bg-glass-hover: rgba(255, 255, 255, 0.072);
+  --bg-nav: rgba(6, 7, 15, 0.72);
+  --bg-nav-scrolled: rgba(6, 7, 15, 0.88);
+  --bg-chip: rgba(139, 92, 246, 0.1);
+  --bg-media: rgba(7, 9, 19, 0.72);
+
+  /* Typography */
+  --text-heading: #f8fafc;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #05050b;
+
+  /* Accent Palette — Purple, Electric Blue & Cyan */
+  --accent-purple: #8b5cf6;
+  --accent-purple-soft: #a78bfa;
+  --accent-blue: #3b82f6;
+  --accent-blue-soft: #60a5fa;
+  --accent-cyan: #06b6d4;
+  --accent-cyan-soft: #22d3ee;
+  --accent-pink: #ec4899;
+  --accent-success: #22c55e;
+
+  /* Signature Gradients */
+  --gradient-brand: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 52%, #06b6d4 100%);
+  --gradient-brand-text: linear-gradient(100deg, #a78bfa 0%, #60a5fa 48%, #22d3ee 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.068) 0%, rgba(255, 255, 255, 0.018) 100%);
+  --gradient-card-sheen: linear-gradient(125deg, rgba(139, 92, 246, 0.14), transparent 42%, rgba(6, 182, 212, 0.1));
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(139, 92, 246, 0.42);
+  --border-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* Atmospheric Ambient Effects */
+  --orb-purple: rgba(139, 92, 246, 0.24);
+  --orb-blue: rgba(59, 130, 246, 0.18);
+  --orb-cyan: rgba(6, 182, 212, 0.16);
+  --grid-line: rgba(148, 163, 184, 0.045);
+  --cursor-spotlight: rgba(139, 92, 246, 0.13);
+  --noise-opacity: 0.035;
+
+  /* Elevation & Glows */
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 14px 42px rgba(139, 92, 246, 0.32);
+  --shadow-glow-hover: 0 20px 55px rgba(59, 130, 246, 0.38);
+
+  /* Backdrop */
+  --backdrop-overlay: rgba(2, 4, 12, 0.84);
+}
+
+html.light,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg-canvas: #f6f7fb;
+  --bg-elevated: #eceff8;
+  --bg-subtle: rgba(255, 255, 255, 0.72);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+  --bg-glass-hover: rgba(255, 255, 255, 0.96);
+  --bg-nav: rgba(246, 247, 251, 0.76);
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.9);
+  --bg-chip: rgba(124, 58, 237, 0.085);
+  --bg-media: rgba(226, 232, 240, 0.55);
+
+  /* Typography */
+  --text-heading: #0f172a;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  /* Accent Palette — Slightly Deeper for AA Contrast on Light */
+  --accent-purple: #7c3aed;
+  --accent-purple-soft: #6d28d9;
+  --accent-blue: #2563eb;
+  --accent-blue-soft: #1d4ed8;
+  --accent-cyan: #0891b2;
+  --accent-cyan-soft: #0e7490;
+  --accent-pink: #db2777;
+  --accent-success: #16a34a;
+
+  /* Signature Gradients */
+  --gradient-brand: linear-gradient(135deg, #7c3aed 0%, #2563eb 52%, #0891b2 100%);
+  --gradient-brand-text: linear-gradient(100deg, #7c3aed 0%, #2563eb 48%, #0891b2 100%);
+  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.72) 100%);
+  --gradient-card-sheen: linear-gradient(125deg, rgba(124, 58, 237, 0.09), transparent 42%, rgba(8, 145, 178, 0.08));
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-accent: rgba(124, 58, 237, 0.36);
+  --border-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* Atmospheric Ambient Effects */
+  --orb-purple: rgba(124, 58, 237, 0.13);
+  --orb-blue: rgba(37, 99, 235, 0.1);
+  --orb-cyan: rgba(8, 145, 178, 0.1);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --cursor-spotlight: rgba(124, 58, 237, 0.08);
+  --noise-opacity: 0.018;
+
+  /* Elevation & Glows */
+  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 16px 42px rgba(15, 23, 42, 0.085);
+  --shadow-lg: 0 28px 72px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 12px 32px rgba(124, 58, 237, 0.22);
+  --shadow-glow-hover: 0 18px 42px rgba(37, 99, 235, 0.26);
+
+  /* Backdrop */
+  --backdrop-overlay: rgba(15, 23, 42, 0.62);
+}
