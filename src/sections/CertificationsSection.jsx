@@ -117,7 +117,7 @@ export function CertificationsSection({ onSelectCertificate }) {
                 </h3>
 
                 <p className="mt-auto pt-2 font-mono text-[11px] font-semibold" style={{ color: 'var(--accent-purple-soft)' }}>
-                  Inspect credential →
+                  View Certificate →
                 </p>
               </div>
             </Card>

@@ -5,6 +5,7 @@ import { CertificateLightbox } from './components/CertificateLightbox';
 import { CursorGlow } from './components/CursorGlow';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ResumeModal } from './components/ResumeModal';
 import { ScrollProgress } from './components/ScrollProgress';
 import { AboutSection } from './sections/AboutSection';
@@ -32,6 +33,7 @@ function AmbientBackdrop() {
 
 export function App() {
   const [activeCertificateIndex, setActiveCertificateIndex] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
@@ -54,7 +56,7 @@ export function App() {
           <HeroSection onOpenResume={() => setResumeOpen(true)} />
           <AboutSection />
           <SkillsSection />
-          <ProjectsSection />
+          <ProjectsSection onSelectProject={setSelectedProject} />
           <ExperienceSection />
           <EducationSection />
           <CertificationsSection onSelectCertificate={setActiveCertificateIndex} />
@@ -69,6 +71,11 @@ export function App() {
           activeIndex={activeCertificateIndex}
           onClose={() => setActiveCertificateIndex(null)}
           onChangeIndex={setActiveCertificateIndex}
+        />
+
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
         />
 
         <ResumeModal

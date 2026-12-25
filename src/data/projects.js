@@ -1,8 +1,6 @@
 /**
- * Featured projects with full technical metadata preserved from the original portfolio
- * and verified Skillora repository.
- * To replace an abstract visual with a real screenshot, drop the image into public/projects/
- * and set `image: 'projects/<filename>'`.
+ * Featured projects with verified technologies, GitHub URLs, and HTTP-200-verified live demos
+ * (cross-checked directly against live repositories and READMEs).
  */
 export const projects = [
   {
@@ -11,16 +9,26 @@ export const projects = [
     shortTitle: 'SLA AutoScaler',
     title: 'SLA-Aware Cost-Optimized Cloud Auto-Scaling Using Deep Reinforcement Learning',
     category: 'AI/ML • Cloud Systems',
+    status: 'Deployed on Render',
     summary:
-      'Developed an intelligent cloud auto-scaling system using Deep Reinforcement Learning to automatically scale resources based on CPU, memory, latency and workload metrics while considering SLA constraints and infrastructure cost.',
+      'An intelligent cloud auto-scaling system using Deep Reinforcement Learning to optimize cloud resource utilization, reduce infrastructure costs, and maintain Service Level Agreement requirements.',
     objective:
       'Automatically scale cloud resources while maintaining application performance and reducing unnecessary infrastructure costs.',
-    tags: ['Python', 'Deep RL', 'FastAPI', 'React.js', 'LSTM', 'SHAP', 'REST APIs', 'Cloud'],
+    tags: [
+      'Python',
+      'Deep Reinforcement Learning',
+      'PPO',
+      'PyTorch',
+      'FastAPI',
+      'React.js',
+      'Kubernetes',
+      'Docker',
+    ],
     keyFeatures: [
       'Intelligent cloud resource auto-scaling',
       'Deep Reinforcement Learning based decision making',
       'CPU, memory, response-time & request-rate monitoring',
-      'SLA violation detection & workload forecasting',
+      'SLA violation detection & LSTM workload forecasting',
       'Cost-aware resource management & real-time dashboard',
       'Explainable AI using SHAP',
     ],
@@ -44,11 +52,12 @@ export const projects = [
     shortTitle: 'Sign Language RSA',
     title: 'Automated Sign Language Recognition Using Reptile Search Algorithm',
     category: 'Computer Vision • Optimization',
+    status: 'Deployed on Render',
     summary:
-      'Developed an AI-based sign language recognition system that uses computer vision and hand landmark features to recognize sign language gestures. The project integrates the Reptile Search Algorithm for intelligent model optimization and automated recognition.',
+      'An AI-based sign language recognition system using computer vision, hand landmark extraction, and the Reptile Search Algorithm for model optimization.',
     objective:
-      'Build an automated system capable of recognizing sign language gestures using computer vision and machine learning while exploring optimization through the Reptile Search Algorithm.',
-    tags: ['Python', 'Machine Learning', 'Computer Vision', 'OpenCV', 'MediaPipe', 'RSA', 'FastAPI'],
+      'Build an automated system capable of recognizing sign language gestures using computer vision and machine learning while optimizing models through the Reptile Search Algorithm.',
+    tags: ['Python', 'Machine Learning', 'MediaPipe', 'Computer Vision', 'Random Forest'],
     keyFeatures: [
       'Real-time hand gesture recognition',
       'Computer vision based hand detection & landmark extraction',
@@ -60,7 +69,7 @@ export const projects = [
     components: [
       'Hand Detection & Landmark Extraction',
       'Data Preprocessing',
-      'Machine Learning Inference',
+      'Random Forest Classifier & ML Inference',
       'Reptile Search Algorithm',
       'Fitness Evaluation',
       'Prediction & Analytics APIs',
@@ -77,26 +86,28 @@ export const projects = [
     shortTitle: 'Skillora',
     title: 'Skillora — AI-Powered Learning and Career Development Platform',
     category: 'Full Stack • Generative AI',
+    status: 'Deployed on Render',
     summary:
-      'A full-stack AI-powered learning and career development platform uniting Google Gemini AI chat assistance, resume analysis, text summarization, and interview preparation with role-based authentication and admin analytics.',
+      'A full-stack AI-powered learning platform built with React.js, FastAPI, Python, SQLite (local dev) / PostgreSQL (production), and Google Gemini AI.',
     objective:
       'Make AI-powered learning and career preparation tools accessible in one unified full-stack web platform.',
-    tags: ['React.js', 'FastAPI', 'Python', 'PostgreSQL', 'Gemini AI', 'JWT', 'OAuth', 'Render'],
+    tags: ['React.js', 'FastAPI', 'Python', 'SQLite', 'PostgreSQL', 'Google Gemini AI'],
     keyFeatures: [
-      'AI Chat Assistant for interactive technical Q&A',
-      'AI Resume Analyzer with improvement guidance',
-      'AI Text Summarizer for lengthy study materials',
-      'AI Interview Preparation & answer evaluation',
-      'User auth, Google OAuth & role-based Admin Dashboard',
-      'Subscription tiers, usage tracking & contact enquiries',
+      'AI Chat Assistant',
+      'AI Resume Analyzer',
+      'AI Text Summarizer',
+      'AI Interview Preparation',
+      'User dashboard',
+      'Admin dashboard',
+      'Subscription management',
     ],
     components: [
-      'React 18 Frontend (User & Admin)',
+      'React.js Frontend (User & Admin)',
       'FastAPI Backend & REST APIs',
       'Google Gemini AI Integration',
-      'Supabase PostgreSQL Database',
-      'SQLAlchemy ORM & Pydantic',
-      'JWT Access / Refresh Tokens',
+      'SQLite (Dev) / PostgreSQL (Production)',
+      'JWT Authentication & Google OAuth',
+      'Role-Based Access Control',
       'Render Cloud Deployment',
     ],
     githubUrl: 'https://github.com/prudhvimareedu/skillora-ai-powered-learning-platform',

@@ -27,8 +27,11 @@ export function Footer() {
               {profile.brand}
               <span className="text-gradient">.</span>
             </a>
+            <p className="text-sm font-medium" style={{ color: 'var(--text-heading)' }}>
+              {profile.fullName}
+            </p>
             <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {profile.roleHeadline} — crafting practical software, full-stack applications, and AI/ML solutions.
+              {profile.headline} | {profile.roleHeadline}
             </p>
           </div>
 
