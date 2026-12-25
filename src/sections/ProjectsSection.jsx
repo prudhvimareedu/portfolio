@@ -17,13 +17,14 @@ export function ProjectsSection({ onSelectProject }) {
         description="Deployed AI/ML, computer vision, cloud auto-scaling, and full-stack software systems. Click View Project to inspect features and architecture."
       />
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
           <Card
             key={project.id}
+            as="article"
             data-reveal
             tilt
-            className="group flex flex-col gap-5 p-6"
+            className="group flex flex-col gap-5 p-5 sm:p-6"
           >
             {/* Clickable visual opens project detail modal */}
             <button
@@ -74,7 +75,7 @@ export function ProjectsSection({ onSelectProject }) {
               {project.tags.slice(0, 6).map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border px-2.5 py-0.5 font-mono text-[10.5px]"
+                  className="tag-interactive rounded-full border px-2.5 py-0.5 font-mono text-[10.5px]"
                   style={{
                     borderColor: 'var(--border-subtle)',
                     backgroundColor: 'var(--bg-chip)',
@@ -121,7 +122,7 @@ export function ProjectsSection({ onSelectProject }) {
               </Button>
 
               {project.liveUrl && (
-                <Button href={project.liveUrl} external variant="primary" size="sm" className="ml-auto">
+                <Button href={project.liveUrl} external variant="primary" size="sm" className="sm:ml-auto">
                   Live Demo
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Button>

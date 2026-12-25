@@ -4,6 +4,7 @@ import { profile } from '../data/profile';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Icon } from '../components/ui/Icon';
+import { Magnetic } from '../components/ui/Magnetic';
 import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
 
@@ -66,55 +67,58 @@ export function ContactSection() {
             </div>
 
             {/* Email card with Copy */}
-            <div
-              className="flex flex-col gap-3 rounded-[var(--radius-lg)] border p-4 sm:flex-row sm:items-center sm:justify-between"
-              style={{
-                borderColor: 'var(--border-strong)',
-                backgroundColor: 'var(--bg-subtle)',
-              }}
-            >
-              <div className="flex min-w-0 items-center gap-3.5">
-                <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-white"
-                  style={{ backgroundImage: 'var(--gradient-brand)' }}
-                >
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em]" style={{ color: 'var(--text-muted)' }}>
-                    Email
-                  </p>
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="block truncate text-sm font-semibold transition-colors hover:text-[var(--accent-cyan-soft)]"
-                    style={{ color: 'var(--text-heading)' }}
-                  >
-                    {profile.email}
-                  </a>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-3.5 py-2 text-xs font-semibold transition-colors hover:border-[var(--border-accent)]"
+            <address className="not-italic flex flex-col gap-3">
+              <div
+                className="flex flex-col gap-3 rounded-[var(--radius-lg)] border p-4 sm:flex-row sm:items-center sm:justify-between"
                 style={{
-                  borderColor: 'var(--border-subtle)',
-                  color: copied ? 'var(--accent-success)' : 'var(--text-primary)',
-                  backgroundColor: 'var(--bg-glass)',
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--bg-subtle)',
                 }}
               >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-            </div>
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-white"
+                    style={{ backgroundImage: 'var(--gradient-brand)' }}
+                  >
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em]" style={{ color: 'var(--text-muted)' }}>
+                      Email
+                    </p>
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="block truncate text-sm font-semibold transition-colors hover:text-[var(--accent-cyan-soft)]"
+                      style={{ color: 'var(--text-heading)' }}
+                    >
+                      {profile.email}
+                    </a>
+                  </div>
+                </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4" style={{ color: 'var(--accent-cyan-soft)' }} />
-                {profile.location}
-              </span>
-            </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-3.5 py-2 text-xs font-semibold transition-colors hover:border-[var(--border-accent)]"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    color: copied ? 'var(--accent-success)' : 'var(--text-primary)',
+                    backgroundColor: 'var(--bg-glass)',
+                  }}
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+                  {copied ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-4 w-4" style={{ color: 'var(--accent-cyan-soft)' }} aria-hidden="true" />
+                  {profile.location}
+                </span>
+              </div>
+            </address>
 
             {/* Social & Coding Profiles */}
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -235,10 +239,12 @@ export function ContactSection() {
             </label>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <Button type="submit" variant="primary" size="md">
-                Send Message
-                <Send className="h-4 w-4" />
-              </Button>
+              <Magnetic>
+                <Button type="submit" variant="primary" size="md">
+                  Send Message
+                  <Send className="h-4 w-4" />
+                </Button>
+              </Magnetic>
               <a
                 href={`mailto:${profile.email}`}
                 className="text-xs font-medium transition-colors hover:text-[var(--accent-cyan-soft)]"

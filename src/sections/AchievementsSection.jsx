@@ -16,7 +16,7 @@ export function AchievementsSection() {
 
       <div className="grid gap-5 md:grid-cols-2">
         {achievements.map((item) => (
-          <Card key={item.id} data-reveal className="flex flex-col gap-4 p-6 sm:p-8">
+          <Card key={item.id} as="article" data-reveal className="flex flex-col gap-4 p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-md)] border"

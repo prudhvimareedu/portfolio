@@ -119,7 +119,7 @@ export function SkillsSection() {
               {category.items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--border-accent)] hover:text-[var(--text-heading)]"
+                  className="tag-interactive rounded-full border px-3 py-1.5 text-xs font-medium"
                   style={{
                     borderColor: 'var(--border-subtle)',
                     backgroundColor: 'var(--bg-subtle)',

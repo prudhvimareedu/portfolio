@@ -58,13 +58,21 @@ export function HeroAvatarStage({ dragStateRef }) {
   const tiltRef = useRef(null);
   const sheenRef = useRef(null);
   const lastPointerRef = useRef({ x: 0, y: 0 });
+  const imgRef = useRef(null);
   const [failed, setFailed] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const [isDraggingOrbit, setIsDraggingOrbit] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   const primarySrc = assetUrl(profile.avatar.src);
   const fallbackSrc = assetUrl(profile.avatar.fallbackSrc);
   const resolvedSrc = failed ? fallbackSrc : primarySrc;
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setImgLoaded(true);
+    }
+  }, [resolvedSrc]);
 
   useEffect(() => {
     const tiltEl = tiltRef.current;
@@ -201,13 +209,20 @@ export function HeroAvatarStage({ dragStateRef }) {
             {/* Character artwork */}
             <div className="aspect-square w-full overflow-hidden">
               <img
+                ref={imgRef}
                 src={resolvedSrc}
                 alt={profile.avatar.alt}
-                onError={() => setFailed(true)}
+                onLoad={() => setImgLoaded(true)}
+                onError={() => {
+                  setFailed(true);
+                  setImgLoaded(true);
+                }}
                 draggable={false}
                 loading="eager"
                 decoding="async"
-                className="h-full w-full object-cover object-center transition-transform duration-700"
+                className={`img-fade h-full w-full object-cover object-center ${
+                  imgLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
               />
             </div>
 

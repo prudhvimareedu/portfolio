@@ -1,10 +1,35 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Calendar, Eye } from 'lucide-react';
 import { certificateIssuers, certifications } from '../data/certifications';
 import { assetUrl } from '../utils/assetUrl';
 import { Card } from '../components/ui/Card';
 import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
+
+function CertificateImage({ src, alt }) {
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
+  return (
+    <img
+      ref={imgRef}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onLoad={() => setLoaded(true)}
+      className={`img-fade h-full w-full object-cover object-top group-hover:scale-105 ${
+        loaded ? 'opacity-100' : 'opacity-0'
+      }`}
+    />
+  );
+}
 
 export function CertificationsSection({ onSelectCertificate }) {
   const [selectedIssuer, setSelectedIssuer] = useState('All');
@@ -77,12 +102,7 @@ export function CertificationsSection({ onSelectCertificate }) {
                   backgroundColor: 'var(--bg-media)',
                 }}
               >
-                <img
-                  src={assetUrl(cert.image)}
-                  alt={cert.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
+                <CertificateImage src={assetUrl(cert.image)} alt={cert.alt} />
                 <div
                   className="absolute inset-0 flex items-center justify-center opacity-0 backdrop-blur-[3px] transition-opacity duration-300 group-hover:opacity-100"
                   style={{ backgroundColor: 'rgba(5, 6, 18, 0.56)' }}
@@ -103,13 +123,13 @@ export function CertificationsSection({ onSelectCertificate }) {
                     <Award className="h-3.5 w-3.5" />
                     {cert.issuer}
                   </span>
-                  <span
+                  <time
                     className="inline-flex items-center gap-1 font-mono text-[10px]"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    <Calendar className="h-3 w-3" />
+                    <Calendar className="h-3 w-3" aria-hidden="true" />
                     {cert.issuedDate}
-                  </span>
+                  </time>
                 </div>
 
                 <h3 className="text-base font-bold leading-snug" style={{ color: 'var(--text-heading)' }}>

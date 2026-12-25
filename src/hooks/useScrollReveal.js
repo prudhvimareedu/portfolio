@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { gsap, registerGsap } from '../animations/gsapConfig';
+import { gsap, registerGsap, ScrollTrigger } from '../animations/gsapConfig';
 import { REVEAL_PRESETS, SCROLL_TRIGGER_DEFAULTS, STAGGER_DEFAULTS } from '../animations/presets';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 /**
- * Animates descendants marked with `[data-reveal]` when the container enters the viewport.
- * Automatically respects prefers-reduced-motion and cleans up via gsap.context().
+ * ScrollTrigger-backed reveal choreography with:
+ *  - Dedicated entrance for `[data-reveal-heading]` blocks
+ *  - Batched row-by-row entrance for `[data-reveal]` items in tall grids
+ *  - Full cleanup via `gsap.context().revert()` and reduced-motion bypass
  */
 export function useScrollReveal({
   preset = 'fadeUp',
@@ -24,24 +26,53 @@ export function useScrollReveal({
     const config = REVEAL_PRESETS[preset] || REVEAL_PRESETS.fadeUp;
 
     const ctx = gsap.context(() => {
-      const targets = scope.querySelectorAll('[data-reveal]');
-      if (!targets.length) return;
+      const headings = scope.querySelectorAll('[data-reveal-heading]');
+      if (headings.length) {
+        headings.forEach((heading) => {
+          const children = heading.querySelectorAll('[data-heading-line]');
+          if (children.length) {
+            gsap.fromTo(
+              children,
+              { opacity: 0, y: 22 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.72,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                  trigger: heading,
+                  start,
+                  once: SCROLL_TRIGGER_DEFAULTS.once,
+                },
+              },
+            );
+          }
+        });
+      }
 
-      gsap.fromTo(
-        targets,
-        config.from,
-        {
-          ...config.to,
-          delay,
-          stagger,
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: scope,
-            start,
-            once: SCROLL_TRIGGER_DEFAULTS.once,
-          },
-        },
-      );
+      const targets = Array.from(scope.querySelectorAll('[data-reveal]'));
+      if (targets.length) {
+        const revealBatch = (batch) => {
+          gsap.to(batch, {
+            ...config.to,
+            delay,
+            stagger,
+            overwrite: true,
+            clearProps: 'transform,opacity',
+          });
+        };
+
+        gsap.set(targets, config.from);
+        ScrollTrigger.batch(targets, {
+          start,
+          once: SCROLL_TRIGGER_DEFAULTS.once,
+          onEnter: revealBatch,
+          onLeave: revealBatch,
+          onEnterBack: revealBatch,
+        });
+      }
     }, scope);
 
     return () => ctx.revert();

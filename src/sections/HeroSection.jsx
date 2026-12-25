@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
 import { gsap, registerGsap } from '../animations/gsapConfig';
-import { MOTION_EASE } from '../animations/presets';
+import { MOTION_EASE, PARALLAX_DEFAULTS } from '../animations/presets';
 import { profile } from '../data/profile';
 import { usePrefersReducedMotion } from '../hooks';
 import { assetUrl } from '../utils/assetUrl';
@@ -11,6 +11,7 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { Icon } from '../components/ui/Icon';
+import { Magnetic } from '../components/ui/Magnetic';
 
 // Lazy-load Three.js / React Three Fiber so initial hero text paints immediately
 const HeroScene = lazy(() => import('../components/three/HeroScene'));
@@ -54,6 +55,30 @@ export function HeroSection({ onOpenResume }) {
         },
         '-=0.55',
       );
+
+      // Subtle scrubbed scroll parallax on desktop hero depth layers
+      gsap.to('[data-hero-parallax-stage]', {
+        y: PARALLAX_DEFAULTS.heroStageY,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: scope,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
+
+      gsap.to('.hero-perspective-floor', {
+        y: PARALLAX_DEFAULTS.heroFloorY,
+        opacity: 0.14,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: scope,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.6,
+        },
+      });
     }, scope);
 
     return () => ctx.revert();
@@ -136,33 +161,39 @@ export function HeroSection({ onOpenResume }) {
               {profile.heroSummary}
             </p>
 
-            {/* Primary CTA row */}
+            {/* Primary CTA row with magnetic hover on fine-pointer desktops */}
             <div data-hero-item className="flex flex-wrap items-center gap-3 pt-2">
-              <Button href="#projects" variant="primary" size="lg">
-                Explore My Work
-                <ArrowDownRight className="h-4 w-4" />
-              </Button>
+              <Magnetic>
+                <Button href="#projects" variant="primary" size="lg">
+                  Explore My Work
+                  <ArrowDownRight className="h-4 w-4" />
+                </Button>
+              </Magnetic>
 
               {hasPdfResume ? (
-                <Button
-                  href={assetUrl(profile.resume.pdfUrl)}
-                  download={profile.resume.fileName}
-                  variant="outline"
-                  size="lg"
-                >
-                  <FileText className="h-4 w-4" />
-                  Download Resume
-                </Button>
+                <Magnetic>
+                  <Button
+                    href={assetUrl(profile.resume.pdfUrl)}
+                    download={profile.resume.fileName}
+                    variant="outline"
+                    size="lg"
+                  >
+                    <FileText className="h-4 w-4" />
+                    Download Resume
+                  </Button>
+                </Magnetic>
               ) : (
-                <Button
-                  type="button"
-                  onClick={onOpenResume}
-                  variant="outline"
-                  size="lg"
-                >
-                  <FileText className="h-4 w-4" />
-                  Download Resume
-                </Button>
+                <Magnetic>
+                  <Button
+                    type="button"
+                    onClick={onOpenResume}
+                    variant="outline"
+                    size="lg"
+                  >
+                    <FileText className="h-4 w-4" />
+                    Download Resume
+                  </Button>
+                </Magnetic>
               )}
             </div>
 
@@ -213,7 +244,7 @@ export function HeroSection({ onOpenResume }) {
           </div>
 
           {/* RIGHT COLUMN — Dimensional Cartoon Developer Character Stage */}
-          <div data-hero-stage className="relative lg:justify-self-end">
+          <div data-hero-stage data-hero-parallax-stage className="relative lg:justify-self-end">
             <HeroAvatarStage dragStateRef={orbitDragRef} />
           </div>
         </div>

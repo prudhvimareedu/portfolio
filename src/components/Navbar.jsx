@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { navItems } from '../data/navigation';
 import { profile } from '../data/profile';
@@ -9,9 +9,41 @@ import { ThemeToggle } from './ui/ThemeToggle';
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [indicator, setIndicator] = useState({ left: 0, width: 0, ready: false });
+
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
 
   const sectionIds = useMemo(() => navItems.map((item) => item.id), []);
   const activeId = useActiveSection(sectionIds, 'home');
+
+  const updateIndicator = useCallback(() => {
+    const activeEl = linkRefs.current[activeId];
+    const containerEl = navRef.current;
+    if (!activeEl || !containerEl) return;
+
+    setIndicator({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: true,
+    });
+  }, [activeId]);
+
+  useEffect(() => {
+    updateIndicator();
+    const onResize = () => updateIndicator();
+    window.addEventListener('resize', onResize, { passive: true });
+    const observer =
+      typeof ResizeObserver !== 'undefined' && navRef.current
+        ? new ResizeObserver(updateIndicator)
+        : null;
+    if (observer && navRef.current) observer.observe(navRef.current);
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      observer?.disconnect();
+    };
+  }, [updateIndicator]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -40,7 +72,7 @@ export function Navbar() {
     <header
       className="fixed inset-x-0 top-0 z-[var(--z-header)] transition-all duration-300"
       style={{
-        paddingBlock: scrolled ? '0.65rem' : '1rem',
+        paddingBlock: scrolled ? '0.6rem' : '0.95rem',
       }}
     >
       <Container>
@@ -65,23 +97,39 @@ export function Navbar() {
             <span className="text-gradient">.</span>
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation with gliding active indicator pill */}
           <nav
-            className="hidden items-center gap-0.5 lg:flex"
+            ref={navRef}
+            className="relative hidden items-center gap-0.5 lg:flex"
             aria-label="Primary navigation"
           >
+            {/* Gliding active highlight */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 rounded-full border transition-all duration-300"
+              style={{
+                width: `${indicator.width}px`,
+                transform: `translate3d(${indicator.left}px, 0, 0)`,
+                opacity: indicator.ready ? 1 : 0,
+                backgroundColor: 'var(--bg-chip)',
+                borderColor: 'var(--border-accent)',
+                transitionTimingFunction: 'var(--ease-out-expo)',
+              }}
+            />
+
             {navItems.map((item) => {
               const isActive = activeId === item.id;
               return (
                 <a
                   key={item.id}
                   href={item.href}
+                  ref={(node) => {
+                    linkRefs.current[item.id] = node;
+                  }}
                   aria-current={isActive ? 'page' : undefined}
-                  className="relative rounded-full px-3 py-1.5 text-[13px] font-medium transition-all duration-200"
+                  className="relative z-10 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-200 hover:text-[var(--text-heading)]"
                   style={{
                     color: isActive ? 'var(--text-heading)' : 'var(--text-secondary)',
-                    backgroundColor: isActive ? 'var(--bg-chip)' : 'transparent',
-                    boxShadow: isActive ? 'inset 0 0 0 1px var(--border-accent)' : 'none',
                   }}
                 >
                   {item.label}
@@ -116,6 +164,7 @@ export function Navbar() {
         {menuOpen && (
           <div
             className="fixed inset-0 top-[4.8rem] z-[var(--z-drawer)] p-4 lg:hidden"
+            style={{ backgroundColor: 'rgba(2, 4, 12, 0.35)', backdropFilter: 'blur(6px)' }}
             onClick={(event) => {
               if (event.target === event.currentTarget) setMenuOpen(false);
             }}
@@ -123,7 +172,7 @@ export function Navbar() {
             <nav
               id="mobile-navigation"
               aria-label="Mobile navigation"
-              className="glass-surface mx-auto flex max-w-md flex-col gap-1 rounded-[var(--radius-xl)] p-3"
+              className="glass-surface modal-panel-enter mx-auto flex max-w-md flex-col gap-1 rounded-[var(--radius-xl)] p-3"
               style={{ backgroundColor: 'var(--bg-glass-strong)' }}
             >
               {navItems.map((item) => {
@@ -133,6 +182,7 @@ export function Navbar() {
                     key={item.id}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
+                    aria-current={isActive ? 'page' : undefined}
                     className="flex items-center justify-between rounded-[var(--radius-sm)] px-4 py-3 text-sm font-medium transition-colors"
                     style={{
                       color: isActive ? 'var(--text-heading)' : 'var(--text-secondary)',
