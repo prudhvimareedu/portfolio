@@ -68,6 +68,7 @@ export const profile = {
   // (no component changes required). If missing, gracefully falls back to fallbackSrc.
   avatar: {
     src: 'images/developer-avatar.png',
+    webpSrc: 'images/developer-avatar.webp',
     fallbackSrc: 'images/profile/avatar-placeholder.svg',
     alt: 'Stylized 3D cartoon developer illustration representing Mareedu Prudhvi Raju',
     isPlaceholder: true,

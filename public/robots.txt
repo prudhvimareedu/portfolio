@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prudhvimareedu.github.io/portfolio/sitemap.xml

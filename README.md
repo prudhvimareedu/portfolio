@@ -1,44 +1,64 @@
-# Prudhvi Raju Mareedu — Developer Portfolio
+# Mareedu Prudhvi Raju — Developer Portfolio
 
-Interactive personal portfolio built with **React**, **Vite**, **Tailwind CSS v4**, **GSAP + ScrollTrigger**, **Three.js / React Three Fiber**, and **Lucide Icons**.
+Interactive personal portfolio showcasing software development, full-stack engineering, AI/ML, computer vision, and cloud projects.
 
-Live site: [prudhvimareedu.github.io/portfolio](https://prudhvimareedu.github.io/portfolio/)
+**Live URL:** [prudhvimareedu.github.io/portfolio](https://prudhvimareedu.github.io/portfolio/)
 
 ---
 
-## Architecture Overview
+## Tech Stack
+
+- **Frontend:** React 19, Vite 6, Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Motion & 3D:** GSAP + ScrollTrigger, Three.js + React Three Fiber (lazy-loaded on interaction)
+- **Icons & Typography:** Lucide React, Space Grotesk, Plus Jakarta Sans, JetBrains Mono
+- **Quality & CI/CD:** ESLint 9, GitHub Actions, GitHub Pages
+
+## Features
+
+- **Dark & Light Design System:** Complete CSS token architecture (`tokens.css`, `themes.css`, `globals.css`), zero-FOUC bootstrap script, persistent `localStorage` memory, cross-tab sync, and circular View Transitions API reveal.
+- **Cinematic Hero:** Two-column composition with generated 3D-style cartoon developer avatar (`developer-avatar.webp` + `developer-avatar.png`), GSAP `quickTo` 2.5D perspective tilt, floating tech pills, magnetic CTAs, and an interaction-deferred 360°-rotatable Three.js orbital sculpture (`AvatarModelSlot.jsx` ready for a future `.glb`/`.gltf` mesh).
+- **Complete Sections:** Hero, About (`8.52` CGPA, focus pillars, career goal), interactive filterable Technical Skills (7 categories, zero fabricated percentages), Featured Projects (3 live Render projects + `ProjectDetailModal`), scroll-drawn Experience timeline, Education, filterable Certifications (6 verified images + keyboard-navigable lightbox), Achievements, Contact (copy email + pre-filled `mailto:` composer), and Footer.
+- **Working Resume Action:** Opens a printable ATS-style resume preview generated strictly from verified portfolio data (`Print / Save as PDF`), or downloads a real PDF once `resume.pdfUrl` is configured in `src/data/profile.js`.
+- **Accessibility & SEO:** Skip link, focus-trapped modals with focus restoration, semantic landmarks/tags, WCAG AA contrast, `prefers-reduced-motion` support, Open Graph/Twitter cards, `Person` JSON-LD, `robots.txt`, and `sitemap.xml`.
+
+## Project Structure
 
 ```text
 portfolio/
-├── .github/workflows/deploy.yml   # Automated GitHub Pages deployment
+├── .github/workflows/deploy.yml   # Automated GitHub Pages build & deploy
 ├── public/
-│   ├── certificates/              # Verified certificate images (URL-safe names)
+│   ├── certificates/              # 6 verified certificate images (URL-safe names)
 │   ├── images/
-│   │   ├── profile/               # Replaceable portrait slot + README guide
-│   │   └── og-cover.svg           # Social sharing preview card
-│   ├── projects/                  # Drop-in folder for future project screenshots
+│   │   ├── developer-avatar.png   # Temporary 3D cartoon avatar (896×896 PNG)
+│   │   ├── developer-avatar.webp  # Optimized WebP sibling (24 KB)
+│   │   ├── og-cover.svg           # Social sharing preview card
+│   │   └── profile/               # Fallback SVG & replacement guide
+│   ├── projects/                  # Drop-in folder for real project screenshots
 │   ├── favicon.svg
+│   ├── robots.txt
+│   ├── sitemap.xml
 │   └── .nojekyll
 ├── src/
-│   ├── animations/                # GSAP registration & reusable motion presets
-│   ├── assets/                    # Bundled Vite assets
+│   ├── animations/                # GSAP config & reusable motion presets
 │   ├── components/
-│   │   ├── three/                 # Lazy-loaded React Three Fiber HeroScene + fallback
-│   │   ├── ui/                    # Reusable design system primitives
+│   │   ├── three/                 # HeroScene, AvatarModelSlot, WebGLFallback
+│   │   ├── ui/                    # Badge, Button, Card, Container, Icon, Magnetic,
+│   │   │                          # Modal, Section, SectionHeading, ThemeToggle
 │   │   ├── CertificateLightbox.jsx
 │   │   ├── CursorGlow.jsx
 │   │   ├── ErrorBoundary.jsx
 │   │   ├── Footer.jsx
+│   │   ├── HeroAvatarStage.jsx
 │   │   ├── Navbar.jsx
-│   │   ├── ProfileVisual.jsx
+│   │   ├── ProjectDetailModal.jsx
 │   │   ├── ProjectVisual.jsx
+│   │   ├── ResumeModal.jsx
 │   │   └── ScrollProgress.jsx
-│   ├── data/                      # Structured content modules (zero hardcoding in UI)
+│   ├── data/                      # Structured verified content modules
 │   ├── hooks/                     # ThemeProvider, scroll spy, GSAP reveal, media hooks
-│   ├── sections/                  # Hero, About, Skills, Projects, Experience, Education,
-│   │                              # Certifications, Achievements, Contact
+│   ├── sections/                  # All 9 portfolio sections
 │   ├── styles/                    # tokens.css, themes.css, globals.css
-│   ├── utils/assetUrl.js          # Base-URL-safe asset helper for GitHub Pages
+│   ├── utils/assetUrl.js          # Base-URL-safe public asset helper
 │   ├── App.jsx
 │   └── main.jsx
 ├── index.html
@@ -46,29 +66,27 @@ portfolio/
 └── eslint.config.js
 ```
 
-## Key Features
-
-- **Dark & Light Design System**: Complete CSS token system (`tokens.css` & `themes.css`), zero-FOUC bootstrap script, persistent `localStorage` memory, and cross-tab sync.
-- **Interactive 3D Hero Backdrop**: Lazy-loaded React Three Fiber scene with theme-aware palette, pointer parallax, WebGL fallback, and `prefers-reduced-motion` support.
-- **GSAP Scroll Choreography**: Context-safe `ScrollTrigger` reveals powered by reusable motion presets.
-- **Preserved Content & Credentials**: All original personal details, projects (with expandable architecture & feature breakdowns), APSCHE internship, education, achievements, coding profiles, and all 6 verified certificates (with issuer filter & keyboard-navigable lightbox).
-- **Effortless Asset Swaps**: See `public/images/profile/README.md` to drop in your real portrait and `public/projects/README.md` for project screenshots.
-
-## Local Development
+## Scripts
 
 ```bash
 npm install
-npm run dev      # Start Vite dev server at http://localhost:5173/portfolio/
-npm run build    # Build production bundle into dist/
-npm run preview  # Preview production build locally
+npm run dev      # Start local dev server (http://localhost:5173/portfolio/)
 npm run lint     # Run ESLint across src/
+npm run build    # Build production bundle into dist/
+npm run preview  # Preview dist/ locally
 ```
 
-## Deployment
+## GitHub Pages Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds `dist/` and deploys to GitHub Pages. Make sure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
+> **Important:** The repository includes `.github/workflows/deploy.yml`, which builds `dist/` and deploys automatically on every push to `main`. In GitHub, open **Settings → Pages → Build and deployment → Source** and select **GitHub Actions** (if left on *Deploy from a branch*, GitHub Pages serves the raw unbuilt `index.html` instead of `dist/`).
 
-## Profiles
+## Asset Replacement
+
+- **Profile photo:** See `public/images/profile/README.md`.
+- **Project screenshots:** See `public/projects/README.md`.
+- **Resume PDF:** Drop your PDF at `public/resume/Mareedu-Prudhvi-Raju-Resume.pdf` and set `resume.pdfUrl` in `src/data/profile.js`.
+
+## Verified Links
 
 - **GitHub:** https://github.com/prudhvimareedu
 - **LinkedIn:** https://www.linkedin.com/in/prudhvi-mareedu-a79173314/

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, FileText } from 'lucide-react';
 import { gsap, registerGsap } from '../animations/gsapConfig';
 import { MOTION_EASE, PARALLAX_DEFAULTS } from '../animations/presets';
@@ -19,11 +19,44 @@ const HeroScene = lazy(() => import('../components/three/HeroScene'));
 export function HeroSection({ onOpenResume }) {
   const heroRef = useRef(null);
   const orbitDragRef = useRef({ dragging: false, rotX: 0.12, rotY: 0, velX: 0, velY: 0 });
+  const [mount3D, setMount3D] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   const primarySocials = profile.socialLinks.filter((link) => link.primaryHero);
   const codingProfiles = profile.socialLinks.filter((link) => !link.primaryHero);
   const hasPdfResume = Boolean(profile.resume?.pdfUrl);
+
+  // Load the heavy WebGL / React Three Fiber backdrop on first user interaction
+  // so initial paint is instant and mobile devices avoid unnecessary GPU/bundle overhead.
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+
+    let cancelled = false;
+
+    const cleanupListeners = () => {
+      window.removeEventListener('pointermove', activate);
+      window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('scroll', activate);
+      window.removeEventListener('keydown', activate);
+    };
+
+    const activate = () => {
+      if (!cancelled) {
+        setMount3D(true);
+      }
+      cleanupListeners();
+    };
+
+    window.addEventListener('pointermove', activate, { passive: true, once: true });
+    window.addEventListener('pointerdown', activate, { passive: true, once: true });
+    window.addEventListener('scroll', activate, { passive: true, once: true });
+    window.addEventListener('keydown', activate, { passive: true, once: true });
+
+    return () => {
+      cancelled = true;
+      cleanupListeners();
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const scope = heroRef.current;
@@ -93,10 +126,14 @@ export function HeroSection({ onOpenResume }) {
       {/* Subtle perspective floor grid accent */}
       <div className="hero-perspective-floor" aria-hidden="true" />
 
-      {/* Interactive 3D orbital backdrop */}
-      <Suspense fallback={<WebGLFallback />}>
-        <HeroScene dragStateRef={orbitDragRef} model3dUrl={profile.avatar.model3dUrl} />
-      </Suspense>
+      {/* Interactive 3D orbital backdrop — deferred until idle or first interaction */}
+      {mount3D ? (
+        <Suspense fallback={<WebGLFallback />}>
+          <HeroScene dragStateRef={orbitDragRef} model3dUrl={profile.avatar.model3dUrl} />
+        </Suspense>
+      ) : (
+        <WebGLFallback />
+      )}
 
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 xl:gap-14">

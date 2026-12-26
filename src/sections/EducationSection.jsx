@@ -22,12 +22,12 @@ export function EducationSection() {
             className="grid items-center gap-4 p-6 transition-transform duration-300 hover:translate-x-1 md:grid-cols-[150px_1fr_auto] md:gap-6"
           >
             <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-1.5">
-              <span
+              <time
                 className="font-mono text-xs font-semibold tracking-wide"
                 style={{ color: 'var(--accent-cyan-soft)' }}
               >
                 {entry.period}
-              </span>
+              </time>
               <span
                 className="inline-flex items-center gap-1 font-mono text-[11px]"
                 style={{ color: 'var(--text-muted)' }}

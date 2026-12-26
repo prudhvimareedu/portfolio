@@ -50,8 +50,20 @@ export function ResumeModal({ isOpen, onClose }) {
           <p className="mt-1 text-sm font-medium" style={{ color: 'var(--accent-cyan-soft)' }}>
             {profile.headline} • {profile.roleHeadline}
           </p>
-          <p className="mt-2 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {profile.location} • {profile.email} • github.com/prudhvimareedu
+          <p className="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-xs leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            <span>{profile.location}</span>
+            <span aria-hidden="true">•</span>
+            <a href={`mailto:${profile.email}`} className="hover:underline" style={{ color: 'var(--accent-cyan-soft)' }}>
+              {profile.email}
+            </a>
+            <span aria-hidden="true">•</span>
+            <a href="https://github.com/prudhvimareedu" target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-cyan-soft)' }}>
+              github.com/prudhvimareedu
+            </a>
+            <span aria-hidden="true">•</span>
+            <a href="https://www.linkedin.com/in/prudhvi-mareedu-a79173314/" target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: 'var(--accent-cyan-soft)' }}>
+              LinkedIn
+            </a>
           </p>
         </div>
 

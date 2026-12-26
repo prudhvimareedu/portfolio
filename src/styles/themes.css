@@ -23,8 +23,8 @@ html.dark,
   /* Typography */
   --text-heading: #f8fafc;
   --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-secondary: #9fb0c7;
+  --text-muted: #8c9cb5;
   --text-inverse: #05050b;
 
   /* Accent Palette — Purple, Electric Blue & Cyan */
@@ -87,8 +87,8 @@ html.light,
   /* Typography */
   --text-heading: #0f172a;
   --text-primary: #1e293b;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-secondary: #435267;
+  --text-muted: #4b586e;
   --text-inverse: #ffffff;
 
   /* Accent Palette — Slightly Deeper for AA Contrast on Light */

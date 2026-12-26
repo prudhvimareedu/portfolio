@@ -65,6 +65,7 @@ export function HeroAvatarStage({ dragStateRef }) {
   const reducedMotion = usePrefersReducedMotion();
 
   const primarySrc = assetUrl(profile.avatar.src);
+  const webpSrc = !failed && profile.avatar.webpSrc ? assetUrl(profile.avatar.webpSrc) : null;
   const fallbackSrc = assetUrl(profile.avatar.fallbackSrc);
   const resolvedSrc = failed ? fallbackSrc : primarySrc;
 
@@ -208,22 +209,28 @@ export function HeroAvatarStage({ dragStateRef }) {
           >
             {/* Character artwork */}
             <div className="aspect-square w-full overflow-hidden">
-              <img
-                ref={imgRef}
-                src={resolvedSrc}
-                alt={profile.avatar.alt}
-                onLoad={() => setImgLoaded(true)}
-                onError={() => {
-                  setFailed(true);
-                  setImgLoaded(true);
-                }}
-                draggable={false}
-                loading="eager"
-                decoding="async"
-                className={`img-fade h-full w-full object-cover object-center ${
-                  imgLoaded ? 'opacity-100' : 'opacity-0'
-                }`}
-              />
+              <picture className="block h-full w-full">
+                {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+                <img
+                  ref={imgRef}
+                  src={resolvedSrc}
+                  alt={profile.avatar.alt}
+                  width={896}
+                  height={896}
+                  fetchPriority="high"
+                  onLoad={() => setImgLoaded(true)}
+                  onError={() => {
+                    setFailed(true);
+                    setImgLoaded(true);
+                  }}
+                  draggable={false}
+                  loading="eager"
+                  decoding="async"
+                  className={`img-fade h-full w-full object-cover object-center ${
+                    imgLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </picture>
             </div>
 
             {/* Subtle bottom vignette matching obsidian card edges */}
